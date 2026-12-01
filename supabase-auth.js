@@ -38,6 +38,16 @@
       <div><button class="primary" id="authSubmit">Entrar</button></div>
       <button id="authReset">Esqueci a senha</button>
     </div>
+    <div id="recoveryPanel" hidden>
+      <h2>Redefinir senha</h2>
+      <p>O link do e-mail foi validado. Escolha uma nova senha para sua conta.</p>
+      <label for="newPassword">Nova senha (mínimo 8 caracteres)</label>
+      <input id="newPassword" type="password" autocomplete="new-password" minlength="8">
+      <label for="confirmPassword">Confirme a nova senha</label>
+      <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8">
+      <div><button class="primary" id="saveNewPassword" type="button">Salvar nova senha</button></div>
+      <button id="cancelRecovery" type="button">Voltar ao login</button>
+    </div>
     <div id="syncChoices" hidden>
       <p id="syncPrompt"></p><div class="choices">
         <button class="primary" id="keepLocal">Manter este dispositivo e enviar para nuvem</button>
@@ -65,6 +75,43 @@
   const DATA_KEYS = ["hibrido_dashboard_v1", "hibrido_routine_study_v1"];
   let authMode="login";
   const setMode=mode=>{authMode=mode;$("modeLogin").classList.toggle("primary",mode==="login");$("modeSignup").classList.toggle("primary",mode==="signup");$("modeLogin").setAttribute("aria-pressed",String(mode==="login"));$("modeSignup").setAttribute("aria-pressed",String(mode==="signup"));$("authSubmit").textContent=mode==="login"?"Entrar":"Criar minha conta";$("authPassword").autocomplete=mode==="login"?"current-password":"new-password";$("authModeHelp").textContent=mode==="login"?"Entre com seu e-mail e senha cadastrados.":"Use um e-mail acessível. Depois do cadastro, confirme a mensagem recebida e então entre.";status("");};
+  let recoveryMode = false;
+  function showRecoveryForm() {
+    recoveryMode = true;
+    $("authFields").hidden = true;
+    $("syncChoices").hidden = true;
+    $("recoveryPanel").hidden = false;
+    status("Defina uma nova senha para concluir a recuperação.");
+  }
+  $("cancelRecovery").onclick = () => {
+    recoveryMode = false;
+    $("recoveryPanel").hidden = true;
+    $("authFields").hidden = false;
+    $("newPassword").value = "";
+    $("confirmPassword").value = "";
+    status("Você pode entrar com sua conta ou solicitar outro link de recuperação.");
+  };
+  $("saveNewPassword").onclick = async () => {
+    const password = $("newPassword").value;
+    const confirmation = $("confirmPassword").value;
+    if (password.length < 8) return status("A nova senha precisa ter pelo menos 8 caracteres.");
+    if (password !== confirmation) return status("As senhas não coincidem. Confira os dois campos.");
+    const button = $("saveNewPassword");
+    button.disabled = true;
+    try {
+      status("Salvando sua nova senha…");
+      const { data, error } = await client.auth.updateUser({ password });
+      if (error) return status("Não foi possível alterar a senha: " + error.message);
+      recoveryMode = false;
+      $("recoveryPanel").hidden = true;
+      $("newPassword").value = "";
+      $("confirmPassword").value = "";
+      status("Senha alterada com sucesso. Preparando sua conta…");
+      await finishLogin(data.user);
+    } catch (error) {
+      status("Ocorreu um erro ao salvar a senha: " + (error.message || "tente novamente."));
+    } finally { button.disabled = false; }
+  };
   $("modeLogin").onclick=()=>setMode("login");$("modeSignup").onclick=()=>setMode("signup");
   let activeUser = null, syncing = false, pendingTimer = null;
 
@@ -165,9 +212,17 @@
   $("authSubmit").onclick=async()=>{const email=$("authEmail").value.trim(),password=$("authPassword").value;if(!email||!password)return status("Informe e-mail e senha.");if(authMode==="signup"&&password.length<8)return status("A senha precisa ter pelo menos 8 caracteres.");const b=$("authSubmit");b.disabled=true;try{if(authMode==="login"){status("Entrando…");const {data,error}=await client.auth.signInWithPassword({email,password});if(error)return status(error.message);await finishLogin(data.user);}else{status("Criando conta…");const {data,error}=await client.auth.signUp({email,password});if(error)return status(error.message);if(data.session&&data.user)await finishLogin(data.user);else status("Cadastro recebido. Abra o e-mail de confirmação enviado pelo Supabase. Depois de confirmar, volte e entre com a mesma senha.");}}finally{b.disabled=false;}};
   $("authReset").onclick = async () => {
     const email = $("authEmail").value.trim();
-    if (!email) return status("Digite seu e-mail para receber o link de redefinição.");
-    const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: location.href.split("#")[0] });
-    status(error ? error.message : "Se a conta existir, você receberá um e-mail para redefinir a senha.");
+    if (!email) return status("Digite seu e-mail no campo acima para receber as instruções de recuperação.");
+    const button = $("authReset");
+    button.disabled = true;
+    try {
+      status("Solicitando o e-mail de recuperação…");
+      const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: location.href.split("#")[0] });
+      if (error) return status("Não foi possível solicitar a recuperação: " + error.message);
+      status("Solicitação recebida. Se esse e-mail estiver cadastrado, você receberá uma mensagem com um link para criar uma nova senha. Confira a caixa de entrada e o spam; depois, abra o link neste mesmo navegador.");
+    } catch (error) {
+      status("Falha ao solicitar a recuperação. Verifique sua conexão e tente novamente. " + (error.message || ""));
+    } finally { button.disabled = false; }
   };
   $("keepLocal").onclick = async () => {
     try {
@@ -189,10 +244,18 @@
   };
   const logoutButton=document.createElement("button");logoutButton.className="btn danger";logoutButton.textContent="Sair da conta";logoutButton.hidden=true;document.querySelector(".top .actions")?.appendChild(logoutButton);
   logoutButton.onclick=async()=>{if(!confirm("Deseja sair desta conta neste dispositivo? Os dados locais serão mantidos."))return;const {error}=await client.auth.signOut();if(error)return status("Não foi possível sair: "+error.message);activeUser=null;document.body.classList.add("auth-locked");gate.style.display="grid";$("authFields").hidden=false;$("syncChoices").hidden=true;logoutButton.hidden=true;setMode("login");status("Você saiu da conta. Os dados locais foram mantidos.");};
-  client.auth.onAuthStateChange((_event,session)=>{logoutButton.hidden=!session;});
+  client.auth.onAuthStateChange((event,session)=>{
+    logoutButton.hidden=!session;
+    if (event === "PASSWORD_RECOVERY") {
+      showRecoveryForm();
+      return;
+    }
+  });
+  const recoveryRedirect = /type=recovery|[?&]code=/.test(location.hash + location.search);
+  if (recoveryRedirect) showRecoveryForm();
   client.auth.getSession().then(({ data, error }) => {
-    if (error) return status(error.message);
-    if (data.session) finishLogin(data.session.user);
-    else status("Entre ou crie uma conta para continuar.");
+    if (error) return status("Não foi possível verificar sua sessão: " + error.message);
+    if (data.session && !recoveryMode) finishLogin(data.session.user);
+    else if (!data.session && !recoveryMode) status("Entre ou crie uma conta para continuar.");
   });
 })();
