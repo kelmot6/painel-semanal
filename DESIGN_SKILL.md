@@ -55,3 +55,12 @@ O menu de perfil concentra instalação, exportação, importação, limpeza e s
 - Indicadores devem mostrar valores calculados dos dados locais; ausência de dados resulta em zero/sem registros, nunca em progresso inventado.
 - Decoração de pesos, livros e gráficos é CSS/emoji em cartões 3D leves nesta primeira etapa. Substituir por ilustrações SVG/3D otimizadas somente após teste de desempenho.
 - Tradução atual cobre navegação e rótulos principais. Antes de declarar tradução integral, traduzir também mensagens dinâmicas, formulários, biblioteca, Coach IA, datas e acessibilidade, preservando textos inseridos pelo usuário.
+
+
+## Navegação lateral (desktop)
+- Em telas a partir de 901px, navegação principal fica em sidebar fixa à esquerda, com ícone e rótulo alinhados horizontalmente.
+- Perfil permanece no canto superior direito do conteúdo.
+- Em telas menores, manter navegação inferior compacta para não roubar largura útil nem encobrir conteúdo.
+- Sidebar precisa permitir rolagem própria se a lista crescer, preservar estados ativos e manter foco visível.
+- Não duplicar navegação nem remover data-tab/data-page: a lógica atual de alternância depende desses atributos.
+- Verificar larguras 901px, 1024px, 1280px e 1440px, além de celular.
