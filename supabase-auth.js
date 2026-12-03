@@ -195,6 +195,8 @@
 
   async function finishLogin(user) {
     activeUser = user;
+    const profileEmail = $("profileEmail");
+    if (profileEmail) profileEmail.textContent = user && user.email ? user.email : "Conta conectada";
     status("Conta autenticada. Preparando seus dados…");
     $("authFields").hidden = true;
     try {
@@ -242,8 +244,8 @@
       status("Dados da nuvem carregados neste dispositivo.");
     } catch (e) { status("Falha ao carregar dados da nuvem. " + (e.message || "")); }
   };
-  const logoutButton=document.createElement("button");logoutButton.className="btn danger";logoutButton.textContent="Sair da conta";logoutButton.hidden=true;document.querySelector(".top .actions")?.appendChild(logoutButton);
-  logoutButton.onclick=async()=>{if(!confirm("Deseja sair desta conta neste dispositivo? Os dados locais serão mantidos."))return;const {error}=await client.auth.signOut();if(error)return status("Não foi possível sair: "+error.message);activeUser=null;document.body.classList.add("auth-locked");gate.style.display="grid";$("authFields").hidden=false;$("syncChoices").hidden=true;logoutButton.hidden=true;setMode("login");status("Você saiu da conta. Os dados locais foram mantidos.");};
+  const logoutButton=document.createElement("button");logoutButton.type="button";logoutButton.className="profile-menu-item danger";logoutButton.textContent="Sair da conta";logoutButton.hidden=true;document.querySelector("#profileMenuItems")?.appendChild(logoutButton);
+  logoutButton.onclick=async()=>{if(!confirm("Deseja sair desta conta neste dispositivo? Os dados locais serão mantidos."))return;const {error}=await client.auth.signOut();if(error)return status("Não foi possível sair: "+error.message);activeUser=null;const profileEmail=$("profileEmail");if(profileEmail)profileEmail.textContent="Conta do aplicativo";document.body.classList.add("auth-locked");gate.style.display="grid";$("authFields").hidden=false;$("syncChoices").hidden=true;logoutButton.hidden=true;setMode("login");status("Você saiu da conta. Os dados locais foram mantidos.");};
   client.auth.onAuthStateChange((event,session)=>{
     logoutButton.hidden=!session;
     if (event === "PASSWORD_RECOVERY") {
