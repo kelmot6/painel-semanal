@@ -46,3 +46,12 @@ O menu de perfil concentra instalação, exportação, importação, limpeza e s
 - Nome de exibição, gênero e data de nascimento são opcionais no cadastro atual.
 - Os campos de gênero e nascimento são enviados como metadados da conta Supabase Auth; não são usados para autenticação nem para calcular recomendações nesta versão.
 - Coletar apenas dados que tenham uma finalidade clara. Se a data completa não for necessária no futuro, preferir uma faixa etária ou remover o campo.
+
+
+## Preferências e progresso adicionados
+- Preferências persistidas em `hibrido_preferences_v1`: tema dark/light/auto e idioma pt/en/es/fr.
+- Tema automático segue `prefers-color-scheme`; não deve sobrescrever escolha explícita.
+- Painel semanal complementar lê `hibrido_dashboard_v1` e `hibrido_routine_study_v1`, sem modificar registros.
+- Indicadores devem mostrar valores calculados dos dados locais; ausência de dados resulta em zero/sem registros, nunca em progresso inventado.
+- Decoração de pesos, livros e gráficos é CSS/emoji em cartões 3D leves nesta primeira etapa. Substituir por ilustrações SVG/3D otimizadas somente após teste de desempenho.
+- Tradução atual cobre navegação e rótulos principais. Antes de declarar tradução integral, traduzir também mensagens dinâmicas, formulários, biblioteca, Coach IA, datas e acessibilidade, preservando textos inseridos pelo usuário.
