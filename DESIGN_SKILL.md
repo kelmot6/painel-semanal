@@ -33,3 +33,16 @@ Atuar como designer de produto digital e especialista em UI/UX: priorizar clarez
 
 ## Perfil atual
 O menu de perfil concentra instalação, exportação, importação, limpeza e saída da conta. A foto de perfil é redimensionada no navegador e salva localmente no dispositivo; ela acompanha backups exportados, mas não é sincronizada entre dispositivos pela nuvem nesta versão.
+
+## Direção visual da autenticação
+- Login e cadastro são estados distintos, com título, descrição, botão principal e campos próprios para cada estado.
+- Campos de perfil no cadastro são opcionais e nunca aparecem no formulário de login.
+- Aplicar tema escuro real também aos campos com preenchimento automático do navegador.
+- Usar profundidade 3D com moderação: camadas, luz suave, perspectiva discreta e ícones ou ilustrações simples; não usar objetos 3D pesados como decoração de fundo.
+- Manter verde-lima como cor de ação principal; dourado identifica tarefas e azul identifica estudos. Não trocar toda a paleta sem teste de contraste e consistência.
+- Preferir animações curtas e respeitar prefers-reduced-motion.
+
+## Cadastro e privacidade
+- Nome de exibição, gênero e data de nascimento são opcionais no cadastro atual.
+- Os campos de gênero e nascimento são enviados como metadados da conta Supabase Auth; não são usados para autenticação nem para calcular recomendações nesta versão.
+- Coletar apenas dados que tenham uma finalidade clara. Se a data completa não for necessária no futuro, preferir uma faixa etária ou remover o campo.
