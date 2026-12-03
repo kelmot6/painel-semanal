@@ -8,35 +8,57 @@
   const style = document.createElement("style");
   style.textContent = `
     body.auth-locked .wrap { display:none !important; }
-    #authGate { min-height:100vh; display:grid; place-items:center; padding:22px; color:#edf4ef; }
-    #authGate .auth-card { width:min(100%,440px); padding:24px; border:1px solid #29362f; border-radius:18px; background:#121a17; }
-    #authGate h1 { margin:0 0 8px; font-size:25px; } #authGate p { color:#9eafa5; font-size:13px; }
-    #authGate label { display:block; font-size:12px; color:#9eafa5; margin:12px 0 5px; }
-    #authGate input { width:100%; padding:12px; border-radius:10px; background:#0e1512; color:#edf4ef; border:1px solid #29362f; }
-    #authGate button { margin:8px 6px 0 0; padding:10px 12px; border-radius:10px; border:1px solid #29362f; background:#19231f; color:#edf4ef; cursor:pointer; }
-    #authGate button.primary { background:#b8f36b; color:#15200f; border-color:#b8f36b; }
-    #authGate .status { white-space:pre-wrap; margin-top:14px; color:#b8f36b; }
-    #authGate .choices { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-    #authGate .mode-switch { display:flex; gap:8px; margin:16px 0 4px; }
-    #authGate .mode-switch button { flex:1; margin:0; }
-    #authGate .mode-switch button[aria-pressed="true"] { border-color:#b8f36b; color:#b8f36b; }
+    #authGate{--auth-bg:#0a100e;--auth-card:#121b17;--auth-card2:#17231d;--auth-line:#2b3b32;--auth-text:#edf5ef;--auth-muted:#a2b3a8;--auth-accent:#b8f36b;min-height:100vh;display:grid;place-items:center;padding:28px 18px;color:var(--auth-text);background:radial-gradient(ellipse at 18% 12%,#1d3a2a 0,transparent 34%),radial-gradient(ellipse at 90% 85%,#1b3026 0,transparent 30%),var(--auth-bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark}
+    #authGate .auth-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,470px);padding:clamp(23px,5vw,36px);border:1px solid #35483b;border-radius:25px;background:linear-gradient(145deg,rgba(22,34,28,.97),rgba(14,22,18,.98));box-shadow:0 28px 80px #0008, inset 0 1px #ffffff0b}
+    #authGate .auth-card:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-95px;top:-105px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c9ff8a55,#8bd64a08 65%,transparent 70%);filter:blur(1px)}
+    #authGate .auth-brand{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+    #authGate .auth-mark{width:37px;height:37px;display:grid;place-items:center;border:1px solid #a8e96b66;border-radius:12px;background:linear-gradient(145deg,#c8ff85,#72b83c);color:#15200f;font-weight:950;box-shadow:0 7px 20px #9ee65b30;transform:rotate(-5deg)}
+    #authGate .auth-brand-copy{display:grid;gap:1px}#authGate .auth-brand-copy strong{font-size:11px;letter-spacing:2px;color:var(--auth-accent)}#authGate .auth-brand-copy span{font-size:10px;color:var(--auth-muted);letter-spacing:.7px}
+    #authGate h1{margin:0 0 8px;font-size:clamp(25px,5vw,30px);letter-spacing:-.8px;line-height:1.15}#authGate .auth-intro{margin:0 0 20px;color:var(--auth-muted);font-size:13px;line-height:1.65;max-width:38ch}
+    #authGate label{display:block;font-size:11px;font-weight:700;letter-spacing:.2px;color:#c0cec4;margin:13px 0 6px}
+    #authGate input,#authGate select{width:100%;min-height:45px;padding:11px 13px;border-radius:11px;background:#0b130f;color:var(--auth-text);border:1px solid var(--auth-line);outline:none;color-scheme:dark}
+    #authGate input:focus,#authGate select:focus{border-color:var(--auth-accent);box-shadow:0 0 0 3px #b8f36b1c}
+    #authGate input::placeholder{color:#718078}
+    #authGate input:-webkit-autofill,#authGate input:-webkit-autofill:hover,#authGate input:-webkit-autofill:focus{-webkit-text-fill-color:var(--auth-text);-webkit-box-shadow:0 0 0 1000px #0b130f inset;transition:background-color 9999s ease-in-out 0s}
+    #authGate button{margin:8px 6px 0 0;padding:11px 14px;min-height:42px;border-radius:11px;border:1px solid var(--auth-line);background:#19251e;color:var(--auth-text);cursor:pointer;font-weight:650;font-size:12px;transition:transform .16s ease,border-color .16s ease,background .16s ease}
+    #authGate button:hover{border-color:#718d76;transform:translateY(-1px)}#authGate button:focus-visible{outline:2px solid var(--auth-accent);outline-offset:3px}
+    #authGate button.primary{background:linear-gradient(135deg,#c5fb83,#a8e65c);color:#14200f;border-color:#b8f36b;box-shadow:0 8px 20px #a5e75b20}
+    #authGate button:disabled{opacity:.55;cursor:wait;transform:none}
+    #authGate .status{white-space:pre-wrap;margin-top:16px;padding:0;color:var(--auth-accent);font-size:12px;line-height:1.55}
+    #authGate .choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    #authGate .mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:20px 0 15px;padding:5px;border:1px solid var(--auth-line);border-radius:14px;background:#0b130f}
+    #authGate .mode-switch button{flex:1;margin:0;min-height:42px;background:transparent;border-color:transparent;color:var(--auth-muted)}
+    #authGate .mode-switch button[aria-pressed="true"]{background:linear-gradient(135deg,#c5fb83,#a8e65c);border-color:#b8f36b;color:#14200f;box-shadow:0 4px 13px #a5e75b20}
+    #authGate .auth-submit-row{display:grid;grid-template-columns:1fr;gap:8px;margin-top:15px}
+    #authGate .auth-submit-row button{width:100%;margin:0;min-height:47px;font-size:13px}
+    #authGate .auth-secondary{display:flex;justify-content:center;width:100%;margin:9px 0 0!important;background:transparent!important;border-color:transparent!important;color:var(--auth-muted)!important;box-shadow:none!important;font-weight:500!important}
+    #authGate .auth-fields-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}#authGate .auth-fields-grid .wide{grid-column:1/-1}
+    #authGate .auth-hint{margin:9px 0 0;color:var(--auth-muted);font-size:10px;line-height:1.5}
+    #authGate [hidden]{display:none!important}
+    @media(max-width:480px){#authGate{padding:14px}#authGate .auth-card{padding:23px 20px;border-radius:21px}#authGate .auth-fields-grid{grid-template-columns:1fr}#authGate .auth-fields-grid .wide{grid-column:auto}}
+    @media(prefers-reduced-motion:reduce){#authGate button{transition:none}}
   `;
   document.head.appendChild(style);
   document.body.classList.add("auth-locked");
   const gate = document.createElement("section");
   gate.id = "authGate";
   gate.innerHTML = `<div class="auth-card">
-    <div style="color:#b8f36b;font-size:11px;font-weight:800;letter-spacing:1.5px">PAINEL HÍBRIDO</div>
-    <h1>Entre na sua conta</h1>
-    <p>Seus registros locais serão preservados. A sincronização só começa depois da autenticação e da confirmação de como tratar os dados.</p>
+    <div class="auth-brand"><div class="auth-mark">H+</div><div class="auth-brand-copy"><strong>PAINEL HÍBRIDO</strong><span>TREINO · ROTINA · EVOLUÇÃO</span></div></div>
+    <h1 id="authTitle">Bem-vindo de volta.</h1>
+    <p class="auth-intro" id="authIntro">Entre para continuar acompanhando sua evolução.</p>
     <div id="authConfigWarning" hidden style="border:1px solid #6b572b;padding:12px;border-radius:10px;color:#e8d8a8">Falta configurar <code>supabase-config.js</code> com a API URL e a Publishable key do projeto. Nunca use a Secret key.<br><button id="continueLocal" class="primary">Continuar no modo local por enquanto</button></div>
     <div id="authFields">
-      <div class="mode-switch"><button id="modeLogin" type="button" class="primary" aria-pressed="true">Entrar</button><button id="modeSignup" type="button" aria-pressed="false">Criar conta</button></div>
-      <p id="authModeHelp">Entre com seu e-mail e senha cadastrados.</p>
-      <label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" required>
-      <label for="authPassword">Senha (mínimo 8 caracteres)</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required>
-      <div><button class="primary" id="authSubmit">Entrar</button></div>
-      <button id="authReset">Esqueci a senha</button>
+      <div class="mode-switch" role="group" aria-label="Tipo de acesso"><button id="modeLogin" type="button" class="primary" aria-pressed="true">Entrar</button><button id="modeSignup" type="button" aria-pressed="false">Criar conta</button></div>
+      <p id="authModeHelp" class="auth-hint">Use seu e-mail e sua senha cadastrados.</p>
+      <div class="auth-fields-grid">
+        <div class="wide" id="signupNameWrap" hidden><label for="authDisplayName">Como podemos chamar você? (opcional)</label><input id="authDisplayName" type="text" maxlength="60" autocomplete="name" placeholder="Seu nome"></div>
+        <div class="wide"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" placeholder="voce@exemplo.com" required></div>
+        <div class="wide"><label for="authPassword">Senha <span id="passwordHint">(mínimo 8 caracteres)</span></label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Digite sua senha" required></div>
+        <div class="wide" id="signupGenderWrap" hidden><label for="authGender">Gênero (opcional)</label><select id="authGender"><option value="">Prefiro não informar</option><option value="female">Feminino</option><option value="male">Masculino</option><option value="non_binary">Não binário</option><option value="other">Outro</option></select></div>
+        <div class="wide" id="signupBirthWrap" hidden><label for="authBirthDate">Data de nascimento (opcional)</label><input id="authBirthDate" type="date" autocomplete="bday"><p class="auth-hint">Essas informações são opcionais. Informe apenas o que se sentir confortável em compartilhar.</p></div>
+      </div>
+      <div class="auth-submit-row"><button class="primary" id="authSubmit" type="button">Entrar na minha conta</button></div>
+      <button class="auth-secondary" id="authReset" type="button">Esqueci minha senha</button>
     </div>
     <div id="recoveryPanel" hidden>
       <h2>Redefinir senha</h2>
@@ -74,7 +96,7 @@
   });
   const DATA_KEYS = ["hibrido_dashboard_v1", "hibrido_routine_study_v1"];
   let authMode="login";
-  const setMode=mode=>{authMode=mode;$("modeLogin").classList.toggle("primary",mode==="login");$("modeSignup").classList.toggle("primary",mode==="signup");$("modeLogin").setAttribute("aria-pressed",String(mode==="login"));$("modeSignup").setAttribute("aria-pressed",String(mode==="signup"));$("authSubmit").textContent=mode==="login"?"Entrar":"Criar minha conta";$("authPassword").autocomplete=mode==="login"?"current-password":"new-password";$("authModeHelp").textContent=mode==="login"?"Entre com seu e-mail e senha cadastrados.":"Use um e-mail acessível. Depois do cadastro, confirme a mensagem recebida e então entre.";status("");};
+  const setMode=mode=>{authMode=mode;$("modeLogin").classList.toggle("primary",mode==="login");$("modeSignup").classList.toggle("primary",mode==="signup");$("modeLogin").setAttribute("aria-pressed",String(mode==="login"));$("modeSignup").setAttribute("aria-pressed",String(mode==="signup"));$("authSubmit").textContent=mode==="login"?"Entrar na minha conta":"Criar minha conta";$("authPassword").autocomplete=mode==="login"?"current-password":"new-password";$("authModeHelp").textContent=mode==="login"?"Use seu e-mail e sua senha cadastrados.":"Preencha os dados básicos abaixo. Os campos pessoais são opcionais."; $("authTitle").textContent=mode==="login"?"Bem-vindo de volta.":"Crie sua conta."; $("authIntro").textContent=mode==="login"?"Entre para continuar acompanhando sua evolução.":"Crie seu acesso para manter seus registros organizados e disponíveis."; $("signupNameWrap").hidden=mode!=="signup";$("signupGenderWrap").hidden=mode!=="signup";$("signupBirthWrap").hidden=mode!=="signup";$("authReset").hidden=mode!=="login";$("authPassword").placeholder=mode==="login"?"Digite sua senha":"Crie uma senha segura";status("");};
   let recoveryMode = false;
   function showRecoveryForm() {
     recoveryMode = true;
@@ -211,7 +233,7 @@
       $("authFields").hidden = false;
     }
   }
-  $("authSubmit").onclick=async()=>{const email=$("authEmail").value.trim(),password=$("authPassword").value;if(!email||!password)return status("Informe e-mail e senha.");if(authMode==="signup"&&password.length<8)return status("A senha precisa ter pelo menos 8 caracteres.");const b=$("authSubmit");b.disabled=true;try{if(authMode==="login"){status("Entrando…");const {data,error}=await client.auth.signInWithPassword({email,password});if(error)return status(error.message);await finishLogin(data.user);}else{status("Criando conta…");const {data,error}=await client.auth.signUp({email,password});if(error)return status(error.message);if(data.session&&data.user)await finishLogin(data.user);else status("Cadastro recebido. Abra o e-mail de confirmação enviado pelo Supabase. Depois de confirmar, volte e entre com a mesma senha.");}}finally{b.disabled=false;}};
+  $("authSubmit").onclick=async()=>{const email=$("authEmail").value.trim(),password=$("authPassword").value;if(!email||!password)return status("Informe e-mail e senha.");if(authMode==="signup"&&password.length<8)return status("A senha precisa ter pelo menos 8 caracteres.");const b=$("authSubmit");b.disabled=true;try{if(authMode==="login"){status("Entrando…");const {data,error}=await client.auth.signInWithPassword({email,password});if(error)return status(error.message);await finishLogin(data.user);}else{status("Criando conta…");const birthDate=$("authBirthDate").value;const metadata={display_name:$("authDisplayName").value.trim(),gender:$("authGender").value||null};if(birthDate){const parsed=new Date(birthDate+"T00:00:00");const today=new Date();if(Number.isNaN(parsed.getTime())||parsed>today)return status("Confira a data de nascimento informada.");metadata.birth_date=birthDate;}const {data,error}=await client.auth.signUp({email,password,options:{data:metadata}});if(error)return status(error.message);if(data.session&&data.user)await finishLogin(data.user);else status("Cadastro recebido. Se você informou dados de perfil, eles foram associados à sua conta. Abra o e-mail de confirmação enviado pelo Supabase; depois, volte e entre com a mesma senha.");}}finally{b.disabled=false;}};
   $("authReset").onclick = async () => {
     const email = $("authEmail").value.trim();
     if (!email) return status("Digite seu e-mail no campo acima para receber as instruções de recuperação.");
