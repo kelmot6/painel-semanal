@@ -89,7 +89,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:radial-gradi
 <button class="nav-item" data-tab="tarefas"><span>✓</span><small>Tarefas</small></button>
 <button class="nav-item" data-tab="estudos"><span>◷</span><small>Estudos</small></button>
 </nav>
-<section class="hero" data-page="inicio"><div class="hero-main"><div class="eyebrow">Seu ciclo atual · Readaptação</div><h2>Treine com estratégia.<br><span style="color:var(--accent)">Evolua nas duas frentes.</span></h2><p>Painel pessoal para acompanhar musculação, corrida rumo aos 5 km e vôlei, respeitando seu retorno gradual e seu horário de treino.</p><div class="pill">● Treino previsto: 16h50–18h30</div></div><div class="hero-side"><div><div class="metric-label">Semana selecionada</div><div class="big-number" id="weekLabel">Semana atual</div><div class="sub" id="dateRange"></div></div><div><div style="display:flex;justify-content:space-between;gap:8px"><span class="metric-label">Sessões concluídas</span><strong id="completionText">0 de 5</strong></div><div class="progress"><span id="completionBar"></span></div><div class="sub" style="margin-top:8px">Registre o que realmente fez. Treino planejado não conta como realizado.</div></div></div></section>
+<section class="hero" data-page="inicio"><div class="hero-main"><div class="hybrid-3d" aria-hidden="true"><span>🏋️</span><span>📚</span><span>📈</span></div><div class="eyebrow">Seu ciclo atual · Readaptação</div><h2>Treine com estratégia.<br><span style="color:var(--accent)">Evolua nas duas frentes.</span></h2><p>Painel pessoal para acompanhar musculação, corrida rumo aos 5 km e vôlei, respeitando seu retorno gradual e seu horário de treino.</p><div class="pill">● Treino previsto: 16h50–18h30</div></div><div class="hero-side"><div><div class="metric-label">Semana selecionada</div><div class="big-number" id="weekLabel">Semana atual</div><div class="sub" id="dateRange"></div></div><div><div style="display:flex;justify-content:space-between;gap:8px"><span class="metric-label">Sessões concluídas</span><strong id="completionText">0 de 5</strong></div><div class="progress"><span id="completionBar"></span></div><div class="sub" style="margin-top:8px">Registre o que realmente fez. Treino planejado não conta como realizado.</div></div></div></section>
 
 <section class="resource-grid" aria-label="Recursos do e-book" data-page="biblioteca">
   <div class="resource-card">
@@ -310,4 +310,6 @@ $('profileNameInput').addEventListener('change',()=>{profile.name=$('profileName
 window.addEventListener('hibrido-profile-updated',()=>{profile=read();render()});render();
 })();
 </script>
+<script src="./preferences.js"></script>
+<script src="./dashboard-insights.js"></script>
 </body></html>
