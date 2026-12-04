@@ -70,13 +70,6 @@
       <div><button class="primary" id="saveNewPassword" type="button">Salvar nova senha</button></div>
       <button id="cancelRecovery" type="button">Voltar ao login</button>
     </div>
-    <div id="syncChoices" hidden>
-      <p id="syncPrompt"></p><div class="choices">
-        <button class="primary" id="keepLocal">Manter este dispositivo e enviar para nuvem</button>
-        <button id="useCloud">Usar os dados da nuvem neste dispositivo</button>
-      </div>
-      <p>Se escolher dados da nuvem, primeiro baixe um backup dos dados locais se ainda não o fez. Essa escolha substitui somente as chaves do painel neste navegador.</p>
-    </div>
     <div class="status" id="authStatus" role="status" aria-live="polite"></div>
   </div>`;
   document.body.insertBefore(gate, document.body.firstChild);
@@ -101,7 +94,6 @@
   function showRecoveryForm() {
     recoveryMode = true;
     $("authFields").hidden = true;
-    $("syncChoices").hidden = true;
     $("recoveryPanel").hidden = false;
     status("Defina uma nova senha para concluir a recuperação.");
   }
@@ -168,39 +160,49 @@
     }, { onConflict: "user_id" });
     if (error) throw error;
   }
+  function mergeArray(localList, cloudList) {
+    const map = new Map();
+    for (const item of [...(Array.isArray(cloudList) ? cloudList : []), ...(Array.isArray(localList) ? localList : [])]) {
+      const key = item && item.id != null ? String(item.id) : JSON.stringify(item);
+      map.set(key, item);
+    }
+    return [...map.values()];
+  }
+  function mergeMap(localMap, cloudMap, preferTrue = false) {
+    const out = { ...(cloudMap && typeof cloudMap === "object" ? cloudMap : {}) };
+    for (const [key, value] of Object.entries(localMap && typeof localMap === "object" ? localMap : {})) out[key] = preferTrue && (value === true || out[key] === true) ? true : value;
+    return out;
+  }
+  function mergeData(local, cloud) {
+    const out = { ...(cloud && typeof cloud === "object" ? cloud : {}), ...(local && typeof local === "object" ? local : {}) };
+    const ld = local && local.hibrido_dashboard_v1 || {}, cd = cloud && cloud.hibrido_dashboard_v1 || {};
+    out.hibrido_dashboard_v1 = { ...cd, ...ld, logs: mergeArray(ld.logs, cd.logs), done: mergeMap(ld.done, cd.done, true), checks: mergeMap(ld.checks, cd.checks, true), scheduleTimes: { ...(cd.scheduleTimes || {}), ...(ld.scheduleTimes || {}) } };
+    const lr = local && local.hibrido_routine_study_v1 || {}, cr = cloud && cloud.hibrido_routine_study_v1 || {};
+    out.hibrido_routine_study_v1 = { ...cr, ...lr, tasks: mergeArray(lr.tasks, cr.tasks), studyLogs: mergeArray(lr.studyLogs, cr.studyLogs), taskDone: mergeMap(lr.taskDone, cr.taskDone, true) };
+    return out;
+  }
   async function chooseData() {
-    status("Conferindo os dados da conta…");
-    const local = readLocal();
-    const cloudRow = await getCloud();
-    const cloud = cloudRow && cloudRow.data ? cloudRow.data : {};
-    const localHas = hasData(local), cloudHas = hasData(cloud);
-    if (!cloudHas && localHas) {
-      await putCloud(local);
-      status("Dados locais enviados para a nuvem. Sincronização ativada.");
-      return true;
-    }
-    if (cloudHas && !localHas) {
-      writeLocal(cloud);
-      status("Dados da nuvem carregados neste dispositivo.");
-      return true;
-    }
-    if (!cloudHas && !localHas) {
-      await putCloud({});
-      status("Conta pronta. Ainda não há registros para sincronizar.");
-      return true;
-    }
-    // Never silently overwrite either side if both have content.
-    $("syncPrompt").textContent = "Encontramos dados neste dispositivo e na nuvem. Escolha qual versão manter para esta conta. Para mesclar os dois históricos, cancele por enquanto e guarde os backups; a mesclagem segura será adicionada em etapa posterior.";
-    $("authFields").hidden = true;
-    $("syncChoices").hidden = false;
-    return false;
+    status("Combinando os dados deste dispositivo com a nuvem…");
+    const local = readLocal(), row = await getCloud();
+    const cloud = row && row.data && typeof row.data === "object" ? row.data : {};
+    const merged = mergeData(local, cloud);
+    writeLocal(merged);
+    await putCloud(merged);
+    status("Dados combinados. Sincronização automática ativada.");
+    return true;
   }
   async function startSync() {
-    if (!activeUser || syncing) return;
+    if (!activeUser || syncing || !navigator.onLine) return;
     try {
-      await putCloud(readLocal());
+      const local = readLocal(), row = await getCloud();
+      const cloud = row && row.data && typeof row.data === "object" ? row.data : {};
+      const merged = mergeData(local, cloud);
+      writeLocal(merged);
+      await putCloud(merged);
       status("Sincronizado com a nuvem.");
-    } catch (e) { status("Não foi possível sincronizar. Seus dados locais continuam salvos. " + (e.message || "")); }
+    } catch (e) {
+      status("Seus dados continuam salvos neste dispositivo. A sincronização será tentada novamente quando houver conexão. " + (e.message || ""));
+    }
   }
   function scheduleSync() {
     if (!activeUser || syncing || !navigator.onLine) return;
@@ -229,8 +231,15 @@
         gate.style.display = "none";
       }
     } catch (e) {
-      status("Não foi possível carregar a conta. Seus dados locais não foram apagados. Verifique a tabela, as políticas RLS e a conexão. " + (e.message || ""));
-      $("authFields").hidden = false;
+      if (!navigator.onLine || /failed to fetch|network|fetch/i.test(e.message || "")) {
+        logoutButton.hidden = false;
+        document.body.classList.remove("auth-locked");
+        gate.style.display = "none";
+        status("Modo offline: seus registros continuam neste dispositivo. A sincronização será retomada quando a internet voltar.");
+      } else {
+        status("Não foi possível sincronizar agora. Seus dados locais foram preservados. " + (e.message || ""));
+        $("authFields").hidden = false;
+      }
     }
   }
   $("authSubmit").onclick=async()=>{const email=$("authEmail").value.trim(),password=$("authPassword").value;if(!email||!password)return status("Informe e-mail e senha.");if(authMode==="signup"&&password.length<8)return status("A senha precisa ter pelo menos 8 caracteres.");const b=$("authSubmit");b.disabled=true;try{if(authMode==="login"){status("Entrando…");const {data,error}=await client.auth.signInWithPassword({email,password});if(error)return status(error.message);await finishLogin(data.user);}else{status("Criando conta…");const birthDate=$("authBirthDate").value;const metadata={display_name:$("authDisplayName").value.trim(),gender:$("authGender").value||null};if(birthDate){const parsed=new Date(birthDate+"T00:00:00");const today=new Date();if(Number.isNaN(parsed.getTime())||parsed>today)return status("Confira a data de nascimento informada.");metadata.birth_date=birthDate;}const {data,error}=await client.auth.signUp({email,password,options:{data:metadata}});if(error)return status(error.message);if(data.session&&data.user)await finishLogin(data.user);else status("Cadastro recebido. Se você informou dados de perfil, eles foram associados à sua conta. Abra o e-mail de confirmação enviado pelo Supabase; depois, volte e entre com a mesma senha.");}}finally{b.disabled=false;}};
@@ -248,26 +257,8 @@
       status("Falha ao solicitar a recuperação. Verifique sua conexão e tente novamente. " + (error.message || ""));
     } finally { button.disabled = false; }
   };
-  $("keepLocal").onclick = async () => {
-    try {
-      await putCloud(readLocal());
-      document.body.classList.remove("auth-locked"); gate.style.display = "none";
-      $("authFields").hidden = false; $("syncChoices").hidden = true;
-      status("Dados locais enviados para a nuvem.");
-    } catch (e) { status("Falha ao enviar dados. Os dados locais continuam preservados. " + (e.message || "")); }
-  };
-  $("useCloud").onclick = async () => {
-    try {
-      const row = await getCloud();
-      if (!row || !row.data) return status("Não encontramos dados na nuvem.");
-      writeLocal(row.data);
-      document.body.classList.remove("auth-locked"); gate.style.display = "none";
-      $("authFields").hidden = false; $("syncChoices").hidden = true;
-      status("Dados da nuvem carregados neste dispositivo.");
-    } catch (e) { status("Falha ao carregar dados da nuvem. " + (e.message || "")); }
-  };
   const logoutButton=document.createElement("button");logoutButton.type="button";logoutButton.className="profile-menu-item danger";logoutButton.textContent="Sair da conta";logoutButton.hidden=true;document.querySelector("#profileMenuItems")?.appendChild(logoutButton);
-  logoutButton.onclick=async()=>{if(!confirm("Deseja sair desta conta neste dispositivo? Os dados locais serão mantidos."))return;const {error}=await client.auth.signOut();if(error)return status("Não foi possível sair: "+error.message);activeUser=null;const profileEmail=$("profileEmail");if(profileEmail)profileEmail.textContent="Conta do aplicativo";document.body.classList.add("auth-locked");gate.style.display="grid";$("authFields").hidden=false;$("syncChoices").hidden=true;logoutButton.hidden=true;setMode("login");status("Você saiu da conta. Os dados locais foram mantidos.");};
+  logoutButton.onclick=async()=>{if(!confirm("Deseja sair desta conta neste dispositivo? Os dados locais serão mantidos."))return;const {error}=await client.auth.signOut();if(error)return status("Não foi possível sair: "+error.message);activeUser=null;const profileEmail=$("profileEmail");if(profileEmail)profileEmail.textContent="Conta do aplicativo";document.body.classList.add("auth-locked");gate.style.display="grid";$("authFields").hidden=false;logoutButton.hidden=true;setMode("login");status("Você saiu da conta. Os dados locais foram mantidos.");};
   client.auth.onAuthStateChange((event,session)=>{
     logoutButton.hidden=!session;
     if (event === "PASSWORD_RECOVERY") {
