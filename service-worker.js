@@ -1,5 +1,5 @@
 /* Cache do shell do PWA. Não armazena respostas privadas nem chamadas à API. */
-const CACHE_NAME = "hibrido-pwa-v29";
+const CACHE_NAME = "hibrido-pwa-v30";
 const APP_SHELL = [
   "./Coach_Hibrido_IA_SQLite_CORRIGIDO.html",
   "./supabase-config.js",
@@ -7,7 +7,8 @@ const APP_SHELL = [
   "./manifest.webmanifest",
   "./icon.svg",
   "./preferences.js",
-  "./dashboard-insights.js"
+  "./dashboard-insights.js",
+  "./notifications.js"
 ];
 
 self.addEventListener("install", (event) => {
@@ -65,4 +66,15 @@ self.addEventListener("fetch", (event) => {
       }).catch(() => caches.match("./Coach_Hibrido_IA_SQLite_CORRIGIDO.html"));
     })
   );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const target = new URL(event.notification.data?.url || "./Coach_Hibrido_IA_SQLite_CORRIGIDO.html", self.location.origin).href;
+  event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
+    for (const client of clients) {
+      if ("focus" in client) return client.navigate(target).then(() => client.focus());
+    }
+    return self.clients.openWindow(target);
+  }));
 });
