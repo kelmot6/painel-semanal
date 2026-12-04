@@ -120,72 +120,79 @@ body{background:radial-gradient(ellipse at 82% -8%,rgba(92,151,119,.15),transpar
 @media(prefers-reduced-motion:reduce){.hero-main .hybrid-3d span{animation:none!important}*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 
-/* ===== NEXO HÍBRIDO — identidade verde e preto ===== */
+/* ===== NEXO HÍBRIDO — BLACK / EDITORIAL UI ===== */
 :root{
- --bg:#080d0b!important;--panel:#111a15!important;--panel2:#19251d!important;
- --line:#2b3d30!important;--text:#edf5ef!important;--muted:#a3b5a8!important;
- --accent:#8fd65b!important;--accent-strong:#70b83e!important;
- --gold:#e6bd55!important;--blue:#70bdff!important;
- --radius-card:20px!important;--shadow-card:0 18px 48px rgba(0,0,0,.34)!important;
+ --bg:#050706!important;--panel:#0b0e0c!important;--panel2:#101511!important;
+ --line:#202a22!important;--text:#edf1ed!important;--muted:#8c978e!important;
+ --accent:#86c65a!important;--accent-strong:#6da844!important;
+ --gold:#d7b45d!important;--blue:#78b9e8!important;
+ --radius-card:8px!important;--shadow-card:0 12px 30px rgba(0,0,0,.28)!important;
  color-scheme:dark
 }
-html,body{background-color:#080d0b!important;color:#edf5ef!important}
-body{background:radial-gradient(ellipse at 82% -8%,rgba(112,184,62,.16),transparent 35%),radial-gradient(ellipse at 8% 45%,rgba(45,105,68,.12),transparent 32%),#080d0b!important}
-.wrap{max-width:1360px!important}
-.brand .logo{
- background:linear-gradient(145deg,#b8f36b,#70b83e)!important;color:#14200f!important;
- border:1px solid rgba(255,255,255,.3)!important;transform:none!important;
- box-shadow:0 0 0 6px rgba(143,214,91,.08),0 12px 32px rgba(112,184,62,.2)!important;
- font-size:23px!important;font-weight:950!important
-}
-.brand h1{letter-spacing:.08em!important;font-weight:950!important}
-.brand h1 span{color:#a8e878!important}
-.brand p{color:#a3b5a8!important}
-.app-nav{background:rgba(15,24,18,.96)!important;border:1px solid #2b3d30!important;box-shadow:0 18px 48px rgba(0,0,0,.38)!important;backdrop-filter:blur(18px)}
-.nav-item{color:#a3b5a8!important;border-radius:13px!important}
-.nav-item:hover{background:#1b2b20!important;color:#fff!important}
-.nav-item.active{background:linear-gradient(135deg,#b8f36b,#79c64b)!important;color:#14200f!important;box-shadow:0 8px 24px rgba(143,214,91,.2)!important}
+html,body{background:#050706!important;color:#edf1ed!important}
+body{background:radial-gradient(ellipse at 50% -25%,rgba(76,112,67,.10),transparent 42%),#050706!important}
+.wrap{max-width:1440px!important}
+.top{border-bottom:1px solid #1b241e!important}
+.brand .logo{background:#86c65a!important;color:#071006!important;border:0!important;border-radius:7px!important;box-shadow:none!important;font-size:23px!important;font-weight:950!important}
+.brand h1{letter-spacing:.11em!important;font-weight:900!important}
+.brand p{color:#87948a!important}
+.app-nav{background:#090c0a!important;border:1px solid #202a22!important;border-radius:8px!important;box-shadow:none!important;backdrop-filter:none!important}
+.nav-item{color:#87948a!important;border-radius:5px!important;transition:background .15s ease,color .15s ease!important}
+.nav-item:hover{background:#141a15!important;color:#edf1ed!important}
+.nav-item.active{background:#1a2819!important;color:#a5dc7b!important;box-shadow:inset 2px 0 #86c65a!important}
+.dashboard-heading{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:20px!important;margin:10px 0 22px!important;padding:4px 0 18px!important;border-bottom:1px solid #202a22!important}
+.dashboard-heading .eyebrow{font-size:10px!important;letter-spacing:.16em!important;color:#86c65a!important;font-weight:800!important}
+.dashboard-heading h2{font-size:clamp(27px,4vw,38px)!important;letter-spacing:-.045em!important;margin:5px 0!important;color:#f1f4f1!important}
+.dashboard-heading p{margin:0!important;color:#89948b!important;font-size:13px!important}
+.dashboard-live-mark{display:flex!important;align-items:center!important;gap:8px!important;color:#859087!important;font-size:9px!important;letter-spacing:.13em!important;border:1px solid #253027!important;padding:8px 10px!important;border-radius:5px!important}
+.dashboard-live-mark i{width:6px;height:6px;background:#86c65a;border-radius:50%;box-shadow:0 0 9px #86c65a;display:inline-block}
 .hero-main,.hero-side,.card,.resource-card,.coach-page,.hybrid-insights{
- background:linear-gradient(145deg,#19271e 0%,#111b15 62%,#0d1510 100%)!important;
- color:#edf5ef!important;border:1px solid #2b3d30!important;
- box-shadow:0 18px 48px rgba(0,0,0,.3)!important;border-radius:20px!important
+ background:#0b0f0c!important;color:#edf1ed!important;border:1px solid #202a22!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.22)!important;border-radius:9px!important
 }
-.hero-main{min-height:285px!important;overflow:hidden!important;background:radial-gradient(ellipse at 92% 8%,rgba(143,214,91,.18),transparent 38%),linear-gradient(145deg,#203326,#101a14 72%)!important}
-.hero-main:before{background:radial-gradient(circle at 35% 30%,rgba(214,255,185,.7),rgba(143,214,91,.22) 24%,rgba(143,214,91,.06) 52%,transparent 72%)!important;box-shadow:0 0 90px rgba(143,214,91,.14)!important}
-.hero-main:after{border-color:rgba(143,214,91,.28)!important;box-shadow:0 0 50px rgba(143,214,91,.1)!important}
-.hero h2{color:#f4faf5!important;letter-spacing:-.04em!important}
-.hero h2 span{color:#b8f36b!important}
-.hero p,.sub,.metric-label,.eyebrow{color:#a3b5a8!important}
-.hero-side{background:linear-gradient(155deg,#203629,#111d15)!important}
-.big-number{color:#f4faf5!important}
-.stat,.hybrid-metric{background:linear-gradient(145deg,#1c2d22,#111d15)!important;border:1px solid #304735!important;color:#edf5ef!important;box-shadow:0 12px 30px rgba(0,0,0,.22)!important}
-.stat .num{color:#b8f36b!important}
-.progress{background:#293b2e!important}
-.progress span{background:linear-gradient(90deg,#70b83e,#b8f36b)!important;box-shadow:0 0 18px rgba(143,214,91,.25)!important}
-.btn.primary{background:linear-gradient(135deg,#b8f36b,#79c64b)!important;color:#14200f!important;border:1px solid #b8f36b!important;box-shadow:0 8px 22px rgba(143,214,91,.18)!important}
-.btn:not(.primary),.mini-btn,.quick-prompt,.calc-link,.video-link{background:#19251d!important;color:#eaf2eb!important;border-color:#344a38!important}
-.field input,.field select,.field textarea,.library-controls input,.library-controls select,.coach-form textarea{background:#0b140e!important;color:#edf5ef!important;border:1px solid #344a38!important}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#8fd65b!important;box-shadow:0 0 0 3px rgba(143,214,91,.13)!important}
-.profile-trigger,.profile-dropdown{background:#142019!important;color:#edf5ef!important;border-color:#344a38!important}
-.profile-menu-item{color:#eaf2eb!important}
-.coach-chat{background:#0b140e!important;border-color:#2b3d30!important}
-.chat-message.bot{background:#192a1e!important;color:#edf5ef!important;border-color:#36533b!important}
-.chat-message.user{background:#263d22!important;color:#edf5ef!important;border-color:#4d7138!important}
-.task-theme{--accent:#e6bd55!important;--line:#67502c!important;background:radial-gradient(ellipse at 90% 0,rgba(230,189,85,.15),transparent 40%),#11100c!important;border-color:rgba(230,189,85,.4)!important}
-.task-theme .personal-card{background:linear-gradient(145deg,#252116,#17150f)!important;border-color:rgba(230,189,85,.28)!important}
-.task-theme .btn.primary{background:linear-gradient(135deg,#ffe1a0,#e6a83d)!important;color:#2b1c05!important}
-.study-theme{--accent:#70bdff!important;--line:#315a82!important;background:radial-gradient(ellipse at 90% 0,rgba(112,189,255,.15),transparent 40%),#0b1420!important;border-color:rgba(112,189,255,.4)!important}
-.study-theme .personal-card{background:linear-gradient(145deg,#172b40,#101d2b)!important;border-color:rgba(112,189,255,.28)!important}
-.study-theme .btn.primary{background:linear-gradient(135deg,#b0ddff,#58aef4)!important;color:#08213a!important}
-.routine-day,.routine-occurrence,.task-row,.day{background:#151f18!important;color:#edf5ef!important;border-color:#344a38!important}
-.routine-day-name{color:#e6bd55!important}
-.routine-day.today{border-color:#e6bd55!important}
-.hero-main .hybrid-3d{display:flex!important;z-index:2!important;right:34px!important;bottom:24px!important;gap:12px!important;perspective:850px!important}
-.hero-main .hybrid-3d span{display:grid!important;place-items:center!important;width:68px!important;height:68px!important;border-radius:20px!important;font-size:31px!important;background:linear-gradient(145deg,#386b43,#172b1d)!important;border:1px solid rgba(184,243,107,.55)!important;box-shadow:inset 3px 3px 8px rgba(255,255,255,.2),inset -8px -9px 14px rgba(0,0,0,.42),0 18px 30px rgba(0,0,0,.42),0 0 28px rgba(143,214,91,.12)!important;animation:nexo-float 5s ease-in-out infinite!important}
-.hero-main .hybrid-3d span:nth-child(2){background:linear-gradient(145deg,#28527b,#172b35)!important;border-color:rgba(112,189,255,.6)!important}
-.hero-main .hybrid-3d span:nth-child(3){background:linear-gradient(145deg,#75542c,#352a25)!important;border-color:rgba(230,189,85,.6)!important}
-.toast{background:linear-gradient(135deg,#b8f36b,#79c64b)!important;color:#14200f!important}
-@media(max-width:600px){.hero-main{padding-bottom:92px!important;min-height:275px!important}.hero-main .hybrid-3d{right:16px!important;bottom:14px!important;opacity:1!important}.hero-main .hybrid-3d span{width:48px!important;height:48px!important;font-size:22px!important;border-radius:15px!important}}
+.hero-main{background:linear-gradient(110deg,#101711,#0a0d0b 72%)!important;min-height:260px!important}
+.hero-main:before{opacity:.35!important}
+.hero-main:after{border-color:rgba(134,198,90,.12)!important;box-shadow:none!important}
+.hero-side{background:#0d120e!important}
+.hero h2{color:#f2f5f2!important;letter-spacing:-.04em!important}
+.hero h2 span{color:#a3d77d!important}
+.hero p,.sub,.metric-label,.eyebrow{color:#929e94!important}
+.stat,.hybrid-metric{background:#0d120e!important;border:1px solid #222c24!important;color:#edf1ed!important;box-shadow:none!important;border-radius:7px!important}
+.stat .num{color:#a4d47d!important}
+.progress{background:#202a22!important;border-radius:2px!important}
+.progress span{background:#86c65a!important;box-shadow:none!important;border-radius:2px!important}
+.btn,.mini-btn,.quick-prompt,.calc-link,.video-link{border-radius:6px!important;box-shadow:none!important}
+.btn.primary{background:#86c65a!important;color:#081006!important;border:1px solid #86c65a!important;box-shadow:none!important}
+.btn:not(.primary),.mini-btn,.quick-prompt,.calc-link,.video-link{background:#111713!important;color:#e5ebe5!important;border-color:#29352c!important}
+.field input,.field select,.field textarea,.library-controls input,.library-controls select,.coach-form textarea{background:#080c09!important;color:#edf1ed!important;border:1px solid #29352c!important;border-radius:6px!important}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#86c65a!important;box-shadow:0 0 0 2px rgba(134,198,90,.10)!important}
+.profile-trigger,.profile-dropdown{background:#0b100c!important;color:#edf1ed!important;border-color:#253027!important;border-radius:7px!important;box-shadow:none!important}
+.profile-menu-item{color:#e5ebe5!important}
+.coach-chat{background:#080c09!important;border-color:#202a22!important;border-radius:7px!important}
+.chat-message.bot{background:#101812!important;color:#edf1ed!important;border-color:#26352a!important;border-radius:7px!important}
+.chat-message.user{background:#182319!important;color:#edf1ed!important;border-color:#344a32!important;border-radius:7px!important}
+.task-theme{--accent:#d7b45d!important;--line:#4a3d25!important;background:#0c0b08!important;border-color:#3a3020!important;border-radius:9px!important}
+.task-theme .personal-card{background:#13110c!important;border-color:#3a3020!important;border-radius:7px!important}
+.task-theme .btn.primary{background:#d7b45d!important;color:#171104!important}
+.study-theme{--accent:#78b9e8!important;--line:#263f53!important;background:#080d12!important;border-color:#263f53!important;border-radius:9px!important}
+.study-theme .personal-card{background:#0e1821!important;border-color:#263f53!important;border-radius:7px!important}
+.study-theme .btn.primary{background:#78b9e8!important;color:#07131d!important}
+.routine-day,.routine-occurrence,.task-row,.day{background:#0d120e!important;color:#edf1ed!important;border-color:#253027!important;border-radius:6px!important}
+.routine-day-name{color:#d7b45d!important}
+.routine-day.today{border-color:#d7b45d!important;box-shadow:inset 0 0 0 1px rgba(215,180,93,.14)!important}
+.hybrid-insights{background:#090d0a!important;border-color:#273229!important;border-radius:8px!important;box-shadow:none!important}
+.hybrid-insights-head h3{font-size:18px!important;letter-spacing:-.02em!important}
+.hybrid-metric{background:#0d120e!important;border-radius:6px!important}
+.hybrid-metric-top{color:#9bcf76!important}
+.hybrid-meter{background:#202a22!important;border-radius:2px!important}
+.hybrid-meter i{background:#86c65a!important;border-radius:2px!important}
+.hybrid-daily-item{background:#0c110d!important;border-color:#222c24!important;border-radius:5px!important}
+.hybrid-daily-item strong{color:#a4d47d!important}
+.hybrid-trend-table th,.hybrid-trend-table td{border-color:#202a22!important}
+.hero-main .hybrid-3d span{border-radius:8px!important;box-shadow:0 10px 22px rgba(0,0,0,.3)!important;animation:none!important}
+.toast{background:#86c65a!important;color:#081006!important;border-radius:5px!important}
+.pill,.badge{border-radius:4px!important}
+@media(max-width:600px){.dashboard-heading{align-items:flex-start!important;flex-direction:column!important;gap:10px!important}.hero-main{padding-bottom:88px!important;min-height:250px!important}.hero-main .hybrid-3d{right:14px!important;bottom:12px!important;opacity:.9!important}.hero-main .hybrid-3d span{width:44px!important;height:44px!important;font-size:21px!important;border-radius:7px!important}}
 @media(prefers-reduced-motion:reduce){.hero-main .hybrid-3d span{animation:none!important}}
 </style><style>.auth-locked .wrap{display:none!important}</style></head><body class="auth-locked"><div class="wrap">
 <header class="top">
@@ -214,7 +221,7 @@ body{background:radial-gradient(ellipse at 82% -8%,rgba(112,184,62,.16),transpar
 </div>
 </header>
 <nav class="app-nav" aria-label="Navegação principal">
-<button class="nav-item active" data-tab="inicio"><span>⌂</span><small>Dashboard</small></button>
+<button class="nav-item active" data-tab="dashboard"><span>⌂</span><small>Dashboard</small></button>
 <button class="nav-item" data-tab="sessao"><span>▣</span><small>Sessão</small></button>
 <button class="nav-item" data-tab="registros"><span>☷</span><small>Registros</small></button>
 <button class="nav-item" data-tab="biblioteca"><span>▶</span><small>Biblioteca</small></button>
@@ -222,7 +229,8 @@ body{background:radial-gradient(ellipse at 82% -8%,rgba(112,184,62,.16),transpar
 <button class="nav-item" data-tab="tarefas"><span>✓</span><small>Tarefas</small></button>
 <button class="nav-item" data-tab="estudos"><span>◷</span><small>Estudos</small></button>
 </nav>
-<section class="hero" data-page="inicio"><div class="hero-main"><div class="hybrid-3d" aria-hidden="true"><span>🏋️</span><span>📚</span><span>📈</span></div><div class="eyebrow">Seu ciclo atual · Readaptação</div><h2>Treine com estratégia.<br><span style="color:var(--accent)">Evolua nas duas frentes.</span></h2><p>Painel pessoal para acompanhar musculação, corrida rumo aos 5 km e vôlei, respeitando seu retorno gradual e seu horário de treino.</p><div class="pill">● Treino previsto: 16h50–18h30</div></div><div class="hero-side"><div><div class="metric-label">Semana selecionada</div><div class="big-number" id="weekLabel">Semana atual</div><div class="sub" id="dateRange"></div></div><div><div style="display:flex;justify-content:space-between;gap:8px"><span class="metric-label">Sessões concluídas</span><strong id="completionText">0 de 5</strong></div><div class="progress"><span id="completionBar"></span></div><div class="sub" style="margin-top:8px">Registre o que realmente fez. Treino planejado não conta como realizado.</div></div></div></section>
+<section class="dashboard-heading" data-page="dashboard"><div><div class="eyebrow">NEXO HÍBRIDO / OVERVIEW</div><h2>Dashboard</h2><p>Uma visão clara da sua semana. Acompanhe treino, corrida, tarefas e estudos em um só lugar.</p></div><span class="dashboard-live-mark"><i></i> SEU PAINEL</span></section>
+<section class="hero" data-page="dashboard"><div class="hero-main"><div class="hybrid-3d" aria-hidden="true"><span>🏋️</span><span>📚</span><span>📈</span></div><div class="eyebrow">Seu ciclo atual · Readaptação</div><h2>Treine com estratégia.<br><span style="color:var(--accent)">Evolua nas duas frentes.</span></h2><p>Painel pessoal para acompanhar musculação, corrida rumo aos 5 km e vôlei, respeitando seu retorno gradual e seu horário de treino.</p><div class="pill">● Treino previsto: 16h50–18h30</div></div><div class="hero-side"><div><div class="metric-label">Semana selecionada</div><div class="big-number" id="weekLabel">Semana atual</div><div class="sub" id="dateRange"></div></div><div><div style="display:flex;justify-content:space-between;gap:8px"><span class="metric-label">Sessões concluídas</span><strong id="completionText">0 de 5</strong></div><div class="progress"><span id="completionBar"></span></div><div class="sub" style="margin-top:8px">Registre o que realmente fez. Treino planejado não conta como realizado.</div></div></div></section>
 
 <section class="resource-grid" aria-label="Recursos do e-book" data-page="biblioteca">
   <div class="resource-card">
@@ -242,8 +250,8 @@ body{background:radial-gradient(ellipse at 82% -8%,rgba(112,184,62,.16),transpar
     <div class="library-count" id="exerciseCount"></div><div class="exercise-grid" id="exerciseLibrary"></div>
   </div>
 </section>
-<section class="stats" data-page="inicio"><div class="stat"><div class="label">Sessões feitas</div><div class="num" id="statDone">0</div><div class="label">nesta semana</div></div><div class="stat"><div class="label">Corrida acumulada</div><div class="num" id="statRun">0 <span style="font-size:12px">min</span></div><div class="label">registrados</div></div><div class="stat"><div class="label">Treinos de força</div><div class="num" id="statGym">0</div><div class="label">registrados na semana</div></div><div class="stat"><div class="label">Recuperação</div><div class="num" id="statRecovery">—</div><div class="label">média de disposição / 5</div></div></section>
-<div class="layout"><main><section class="card" data-page="inicio"><div class="card-head"><div><h3>Semana de treino</h3><div class="sub">Toque em um dia para ver a sessão e marcar o que concluiu.</div></div><button class="btn" id="todayBtn">Hoje</button></div><div class="week" id="weekGrid"></div><div class="note">Fase de readaptação: mantenha esforço moderado, técnica controlada e algumas repetições em reserva. Se houver dor importante ou persistente, interrompa a sessão e procure orientação profissional.</div></section>
+<section class="stats" data-page="dashboard"><div class="stat"><div class="label">Sessões feitas</div><div class="num" id="statDone">0</div><div class="label">nesta semana</div></div><div class="stat"><div class="label">Corrida acumulada</div><div class="num" id="statRun">0 <span style="font-size:12px">min</span></div><div class="label">registrados</div></div><div class="stat"><div class="label">Treinos de força</div><div class="num" id="statGym">0</div><div class="label">registrados na semana</div></div><div class="stat"><div class="label">Recuperação</div><div class="num" id="statRecovery">—</div><div class="label">média de disposição / 5</div></div></section>
+<div class="layout"><main><section class="card" data-page="dashboard"><div class="card-head"><div><h3>Semana de treino</h3><div class="sub">Toque em um dia para ver a sessão e marcar o que concluiu.</div></div><button class="btn" id="todayBtn">Hoje</button></div><div class="week" id="weekGrid"></div><div class="note">Fase de readaptação: mantenha esforço moderado, técnica controlada e algumas repetições em reserva. Se houver dor importante ou persistente, interrompa a sessão e procure orientação profissional.</div></section>
 <section class="card" data-page="sessao"><div class="card-head"><div><h3 id="sessionTitle">Sessão selecionada</h3><div class="sub" id="sessionSubtitle"></div></div><span class="badge" id="sessionBadge">Planejado</span></div><div id="sessionDetails"></div><div class="checkrow"><input type="checkbox" id="doneCheck"><label for="doneCheck"><strong>Marcar sessão como concluída</strong><small>Isso atualiza o painel semanal.</small></label></div><div class="actions" style="margin-top:14px"><button class="btn primary" id="logThisBtn">Registrar resultado</button></div></section>
 <section class="card" id="logFormCard" data-page="registros"><div class="card-head"><div><h3>Registrar treino</h3><div class="sub">Salve apenas dados que você realmente mediu.</div></div></div><form id="logForm"><div class="formgrid"><div class="field"><label for="logDate">Data</label><input id="logDate" type="date" required></div><div class="field"><label for="logType">Modalidade</label><select id="logType"><option>Musculação</option><option>Corrida</option><option>Vôlei</option><option>Descanso/recuperação</option></select></div><div class="field"><label for="logDuration">Duração (min)</label><input id="logDuration" type="number" min="0" max="300" placeholder="Ex.: 45"></div><div class="field"><label for="logDistance">Distância corrida (km)</label><input id="logDistance" type="number" min="0" max="100" step="0.01" placeholder="Opcional"></div><div class="field"><label for="logEffort">Esforço percebido (1–10)</label><select id="logEffort"><option value="">Não registrei</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div><div class="field"><label for="logEnergy">Disposição (1–5)</label><select id="logEnergy"><option value="">Não registrei</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div></div><div class="field"><label for="logNotes">Observações</label><textarea id="logNotes" maxlength="1000" placeholder="Ex.: exercícios, séries, repetições, cargas, ritmo, sono ou desconfortos."></textarea></div><div class="actions"><button type="submit" class="btn primary">Salvar registro</button><button type="button" class="btn" id="clearFormBtn">Limpar formulário</button></div></form></section></main>
 <aside><section class="card" data-page="sessao"><div class="card-head"><div><h3>Checklist da sessão</h3><div class="sub">Marque cada etapa conforme concluir.</div></div></div><div id="checklist"></div><button class="btn" id="resetChecklist" style="margin-top:12px;width:100%">Reiniciar checklist</button></section><section class="card" data-page="registros"><div class="card-head"><div><h3>Histórico recente</h3><div class="sub">Seus últimos registros salvos neste dispositivo.</div></div></div><div id="historyList"></div></section><section class="card" data-page="registros"><div class="card-head"><div><h3>Revisão semanal</h3><div class="sub">Resumo dos dados registrados na semana.</div></div></div><div id="review"></div><button class="btn primary" id="exportReview" style="margin-top:12px;width:100%">Exportar resumo semanal</button></section></aside></div><section class="coach-page" data-page="coach">
@@ -423,7 +431,7 @@ document.getElementById('copyCoachContext').addEventListener('click',async()=>{c
 '',
 'Antes de sugerir mudanças grandes, faça uma pergunta objetiva se faltar informação essencial.'
 ].join(String.fromCharCode(10));try{await navigator.clipboard.writeText(context);addMessage('bot','Contexto copiado','Cole o texto em uma conversa com IA para receber uma análise mais completa.');}catch(e){addMessage('bot','Copie este contexto manualmente',context);}});
-showTab('inicio');
+showTab('dashboard');
 })();
 </script>
 <script>
