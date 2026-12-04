@@ -64,3 +64,12 @@ O menu de perfil concentra instalação, exportação, importação, limpeza e s
 - Sidebar precisa permitir rolagem própria se a lista crescer, preservar estados ativos e manter foco visível.
 - Não duplicar navegação nem remover data-tab/data-page: a lógica atual de alternância depende desses atributos.
 - Verificar larguras 901px, 1024px, 1280px e 1440px, além de celular.
+
+## Identidade visual NEXO HÍBRIDO v2
+- Base principal: grafite azulado profundo (#0A1014), superfícies em camadas (#121B20, #19262B) e texto claro de alto contraste.
+- Ação principal: verde-lima suave (#A9E86D), com gradiente curto apenas em botões principais e estados ativos.
+- Tarefas mantêm dourado (#E8BD62); estudos mantêm azul (#75C4F2). Essas cores são semânticas e não devem ser trocadas entre áreas.
+- Profundidade 3D deve ser feita com CSS leve: perspectiva, bordas translúcidas, sombras internas e flutuação discreta. Não adicionar bibliotecas 3D nem modelos pesados ao fundo.
+- Respeitar prefers-reduced-motion; em telas pequenas, reduzir escala e opacidade de elementos decorativos.
+- O tema claro precisa ter superfícies e campos com contraste próprio; não basta inverter variáveis globais.
+- Revisar visualmente login, painel, perfil, agenda, timer, tabelas e gráficos em desktop e celular antes de considerar a identidade final.
