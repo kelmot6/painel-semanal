@@ -268,6 +268,44 @@ body.nav-drawer-open .app-nav{transform:translateX(0);visibility:visible;opacity
  .routine-week-grid{grid-template-columns:repeat(7,minmax(145px,1fr))}
  .task-row{padding:15px;align-items:flex-start}
 }
+
+/* NEXO v25 — agenda mais ampla, tarefas espaçadas e conclusão circular */
+#tasksPage{width:100%;max-width:none}
+#tasksPage .personal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:100%}
+#tasksPage .personal-card{padding:22px;margin-bottom:20px}
+#tasksPage .routine-week-grid{width:100%;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;overflow:visible;padding:0;align-items:stretch}
+#tasksPage .routine-day{min-width:0;min-height:220px;padding:15px;gap:13px;border-radius:15px;background:linear-gradient(180deg,#151b17,#0d110f);border-color:#303d34}
+#tasksPage .routine-day.today{border-color:#86c65a;box-shadow:inset 0 0 0 1px rgba(134,198,90,.22)}
+#tasksPage .routine-day-head{padding-bottom:10px;border-color:#29372e}
+#tasksPage .routine-day-name{font-size:13px;letter-spacing:.04em;color:#c5d2c8}
+#tasksPage .routine-day-date,#tasksPage .routine-day-count{font-size:11px}
+#tasksPage .routine-day-progress{height:5px;border-radius:8px;background:#202a23}
+#tasksPage .routine-day-progress span{background:#86c65a}
+#tasksPage .routine-occurrence{min-height:78px;gap:11px;padding:12px;border-radius:12px;border-left:3px solid var(--task-color,#87928a);background:linear-gradient(110deg,var(--task-bg,rgba(255,255,255,.035)),#101512 78%);transition:background .18s ease,border-color .18s ease}
+#tasksPage .routine-occurrence-title{font-size:13px;line-height:1.45}
+#tasksPage .routine-occurrence-meta{font-size:11px;line-height:1.5}
+#tasksPage .routine-edit{font-size:11px;padding:6px 0;color:var(--task-color,#b8c0c5)}
+#tasksPage .routine-occurrence input[type="checkbox"],#tasksPage #todayTasks input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:22px;height:22px;min-width:22px;margin:1px 0 0;border:1.8px solid var(--task-color,#9aa69d);border-radius:50%;background:#0b100d;display:grid;place-content:center;cursor:pointer;flex-shrink:0;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+#tasksPage .routine-occurrence input[type="checkbox"]::after,#tasksPage #todayTasks input[type="checkbox"]::after{content:"✓";font-size:13px;font-weight:900;color:#10150f;transform:scale(0);transition:transform .12s ease}
+#tasksPage .routine-occurrence input[type="checkbox"]:checked,#tasksPage #todayTasks input[type="checkbox"]:checked{background:var(--task-color,#86c65a);border-color:var(--task-color,#86c65a)}
+#tasksPage .routine-occurrence input[type="checkbox"]:checked::after,#tasksPage #todayTasks input[type="checkbox"]:checked::after{transform:scale(1)}
+#tasksPage .routine-occurrence input[type="checkbox"]:focus-visible,#tasksPage #todayTasks input[type="checkbox"]:focus-visible{outline:2px solid var(--task-color,#86c65a);outline-offset:3px}
+#tasksPage .routine-occurrence.completed{opacity:.78}
+#tasksPage .routine-occurrence.completed .routine-occurrence-title{text-decoration:line-through;text-decoration-thickness:1px}
+#tasksPage .task-list{gap:16px}
+#tasksPage .task-row{min-height:88px;padding:19px 21px;border-left:4px solid var(--task-color,#b8c0c5);border-radius:15px;background:linear-gradient(105deg,var(--task-bg,rgba(255,255,255,.035)),#101512 68%)}
+#tasksPage .task-row[data-category="Rotina"]{--task-color:#a8d66d;--task-bg:rgba(168,214,109,.13)}
+#tasksPage .task-row[data-category="Estudos"]{--task-color:#78b9ee;--task-bg:rgba(120,185,238,.13)}
+#tasksPage .task-row[data-category="Escola"]{--task-color:#b9a0f5;--task-bg:rgba(185,160,245,.13)}
+#tasksPage .task-row[data-category="Música"]{--task-color:#e5a0d1;--task-bg:rgba(229,160,209,.13)}
+#tasksPage .task-row[data-category="Casa"]{--task-color:#e7ad75;--task-bg:rgba(231,173,117,.13)}
+#tasksPage .task-row[data-category="Saúde"]{--task-color:#83d3b0;--task-bg:rgba(131,211,176,.13)}
+#tasksPage .task-row[data-category="Outra"]{--task-color:#b8c0c5;--task-bg:rgba(184,192,197,.11)}
+#tasksPage .task-category-tag,#tasksPage .routine-category-tag{color:var(--task-color,#b8c0c5);border-color:color-mix(in srgb,var(--task-color,#b8c0c5) 48%,transparent);background:var(--task-bg,rgba(184,192,197,.1))}
+@media(max-width:1100px){#tasksPage .routine-week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){#tasksPage .personal-grid{grid-template-columns:1fr;gap:14px}#tasksPage .routine-week-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}#tasksPage .routine-day{min-height:180px;padding:12px}#tasksPage .routine-occurrence{min-height:72px;padding:10px}#tasksPage .task-row{padding:16px;min-height:78px}}
+@media(max-width:420px){#tasksPage .routine-week-grid{grid-template-columns:1fr}#tasksPage .routine-day{min-height:0}#tasksPage .personal-card{padding:16px}}
+
 </style><style>.auth-locked .wrap{display:none!important}</style></head><body class="auth-locked"><div class="wrap">
 <header class="top">
 <div class="brand"><div class="logo" aria-label="Nexo Híbrido">N</div><div><h1>NEXO <span style="color:var(--accent)">HÍBRIDO</span></h1><p>Treino · Estudos · Evolução</p></div></div>
