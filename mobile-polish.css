@@ -1,0 +1,44 @@
+/* NEXO HÍBRIDO — ajustes responsivos mobile/tablet/TV */
+:root{--nexo-safe-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+button,.btn,.nav-item,.profile-trigger{touch-action:manipulation}
+@media(max-width:760px){
+ .wrap{width:100%;max-width:none;padding-left:14px!important;padding-right:14px!important}
+ .layout{display:block!important}
+ main{width:100%;min-width:0}
+ .card,.personal-card,.coach-page,.resource-card{min-width:0}
+ .card{padding:14px!important;margin-bottom:13px!important}
+ .card-head{gap:10px;align-items:flex-start;flex-wrap:wrap}
+ .card-head>div{min-width:0}
+ .formgrid,.personal-grid{grid-template-columns:minmax(0,1fr)!important}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .stat{min-width:0;padding:12px!important}
+ .week{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .routine-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .task-row{gap:9px!important;padding:12px!important}
+ .task-row .task-title{overflow-wrap:anywhere}
+ .actions{gap:8px!important;flex-wrap:wrap}
+ .actions button,.formgrid button{min-height:42px}
+ input,select,textarea{max-width:100%;min-width:0}
+ .profile-dropdown{width:min(92vw,360px)!important;max-height:78dvh;overflow:auto}
+ .hi-metrics{grid-template-columns:1fr!important}
+ .hi-chart{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:420px){
+ .wrap{padding-left:10px!important;padding-right:10px!important}
+ .week,.routine-week-grid{grid-template-columns:1fr 1fr!important}
+ .stats{grid-template-columns:1fr 1fr!important}
+ .card{padding:11px!important}
+ .hi-chart{grid-template-columns:1fr!important}
+ .profile-trigger{min-width:0}
+}
+@media(min-width:1200px){
+ .wrap{max-width:1600px}
+}
+@media(min-width:1600px){
+ body{font-size:16px}
+ .wrap{max-width:1760px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
