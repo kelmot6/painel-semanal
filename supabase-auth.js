@@ -87,7 +87,7 @@
   const client = window.supabase.createClient(cfg.url, cfg.publishableKey, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
-  const DATA_KEYS = ["hibrido_dashboard_v1", "hibrido_routine_study_v1"];
+  const DATA_KEYS = ["hibrido_dashboard_v1", "hibrido_routine_study_v1", "hibrido_profile_v1"];
   let authMode="login";
   const setMode=mode=>{authMode=mode;$("modeLogin").classList.toggle("primary",mode==="login");$("modeSignup").classList.toggle("primary",mode==="signup");$("modeLogin").setAttribute("aria-pressed",String(mode==="login"));$("modeSignup").setAttribute("aria-pressed",String(mode==="signup"));$("authSubmit").textContent=mode==="login"?"Entrar na minha conta":"Criar minha conta";$("authPassword").autocomplete=mode==="login"?"current-password":"new-password";$("authModeHelp").textContent=mode==="login"?"Use seu e-mail e sua senha cadastrados.":"Preencha os dados básicos abaixo. Os campos pessoais são opcionais."; $("authTitle").textContent=mode==="login"?"Bem-vindo de volta.":"Crie sua conta."; $("authIntro").textContent=mode==="login"?"Entre para continuar acompanhando sua evolução.":"Crie seu acesso para manter seus registros organizados e disponíveis."; $("signupNameWrap").hidden=mode!=="signup";$("signupGenderWrap").hidden=mode!=="signup";$("signupBirthWrap").hidden=mode!=="signup";$("authReset").hidden=mode!=="login";$("authPassword").placeholder=mode==="login"?"Digite sua senha":"Crie uma senha segura";status("");};
   let recoveryMode = false;
@@ -179,6 +179,8 @@
     out.hibrido_dashboard_v1 = { ...cd, ...ld, logs: mergeArray(ld.logs, cd.logs), done: mergeMap(ld.done, cd.done, true), checks: mergeMap(ld.checks, cd.checks, true), scheduleTimes: { ...(cd.scheduleTimes || {}), ...(ld.scheduleTimes || {}) } };
     const lr = local && local.hibrido_routine_study_v1 || {}, cr = cloud && cloud.hibrido_routine_study_v1 || {};
     out.hibrido_routine_study_v1 = { ...cr, ...lr, tasks: mergeArray(lr.tasks, cr.tasks), studyLogs: mergeArray(lr.studyLogs, cr.studyLogs), taskDone: mergeMap(lr.taskDone, cr.taskDone, true) };
+    const lp = local && local.hibrido_profile_v1 || {}, cp = cloud && cloud.hibrido_profile_v1 || {};
+    out.hibrido_profile_v1 = { ...cp, ...lp };
     return out;
   }
   async function chooseData() {
@@ -216,6 +218,7 @@
     if (DATA_KEYS.includes(key)) scheduleSync();
   };
   window.addEventListener("online", scheduleSync);
+  window.addEventListener("storage", event => { if (DATA_KEYS.includes(event.key)) scheduleSync(); });
 
   async function finishLogin(user) {
     activeUser = user;
