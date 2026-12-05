@@ -1,13 +1,13 @@
 {
-  "name": "Híbrido — Painel de Treino",
-  "short_name": "Híbrido",
-  "description": "Painel pessoal para acompanhar musculação, corrida e recuperação.",
+  "name": "NEXO HÍBRIDO — Treino, Estudos e Evolução",
+  "short_name": "NEXO HÍBRIDO",
+  "description": "Seu espaço de treino, corrida, estudos e evolução.",
   "lang": "pt-BR",
   "start_url": "./Coach_Hibrido_IA_SQLite_CORRIGIDO.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b100f",
-  "theme_color": "#101a17",
+  "background_color": "#050806",
+  "theme_color": "#050806",
   "icons": [
     {
       "src": "./icon.svg",
