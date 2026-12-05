@@ -180,7 +180,7 @@
     const lr = local && local.hibrido_routine_study_v1 || {}, cr = cloud && cloud.hibrido_routine_study_v1 || {};
     out.hibrido_routine_study_v1 = { ...cr, ...lr, tasks: mergeArray(lr.tasks, cr.tasks), studyLogs: mergeArray(lr.studyLogs, cr.studyLogs), taskDone: mergeMap(lr.taskDone, cr.taskDone, true) };
     const lp = local && local.hibrido_profile_v1 || {}, cp = cloud && cloud.hibrido_profile_v1 || {};
-    out.hibrido_profile_v1 = { ...cp, ...lp };
+    out.hibrido_profile_v1 = (Date.parse(lp.updatedAt||0) >= Date.parse(cp.updatedAt||0)) ? { ...cp, ...lp } : { ...lp, ...cp };
     return out;
   }
   async function chooseData() {
