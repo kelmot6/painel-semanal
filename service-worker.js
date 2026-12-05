@@ -1,5 +1,5 @@
 /* Cache do shell do PWA. Não armazena respostas privadas nem chamadas à API. */
-const CACHE_NAME = "hibrido-pwa-v30";
+const CACHE_NAME = "hibrido-pwa-v31";
 const APP_SHELL = [
   "./Coach_Hibrido_IA_SQLite_CORRIGIDO.html",
   "./supabase-config.js",
@@ -8,7 +8,9 @@ const APP_SHELL = [
   "./icon.svg",
   "./preferences.js",
   "./dashboard-insights.js",
-  "./notifications.js"
+  "./notifications.js",
+  "./intro.js",
+  "./mobile-polish.css"
 ];
 
 self.addEventListener("install", (event) => {
