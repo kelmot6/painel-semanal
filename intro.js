@@ -19,7 +19,7 @@ css.textContent=`
 #nexoIntro .intro-rule{width:min(180px,42vw);height:2px;background:#26372b;margin-top:clamp(26px,5vh,38px);overflow:hidden;opacity:0;animation:nexoReveal .5s ease 1.1s forwards}
 #nexoIntro .intro-rule i{display:block;width:0;height:100%;background:linear-gradient(90deg,#7ebd48,#d2ff8d);box-shadow:0 0 14px #b8f36b;animation:nexoProgress 1.7s cubic-bezier(.2,.7,.2,1) 1.25s forwards}
 #nexoIntro .intro-caption{margin-top:12px;color:#718477;font-size:10px;letter-spacing:.1em;opacity:0;animation:nexoReveal .6s ease 1.3s forwards}
-#nexoIntro .intro-skip{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));min-height:42px;padding:0 16px;border:1px solid #ffffff2b;border-radius:999px;background:#101713d9;color:#dce8dc;font:600 12px system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+#nexoIntro .intro-skip{z-index:5;display:inline-flex;align-items:center;gap:7px;position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));min-height:42px;padding:0 16px;border:1px solid #ffffff2b;border-radius:999px;background:#101713d9;color:#dce8dc;font:600 12px system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
 #nexoIntro .intro-skip:hover{background:#1c2b20;border-color:#a9e87599}#nexoIntro .intro-skip:focus-visible{outline:2px solid #b8f36b;outline-offset:4px}
 #nexoIntro.leaving{opacity:0;pointer-events:none}
 @keyframes nexoReveal{to{opacity:1;transform:translateY(0) scale(1)}}
@@ -30,7 +30,18 @@ css.textContent=`
 @media(min-width:1100px){#nexoIntro .intro-core{transform:translateY(-1.5vh)}#nexoIntro .intro-tag{letter-spacing:.26em}}
 @media(max-width:520px){#nexoIntro .intro-name{letter-spacing:.11em;padding-left:.11em}#nexoIntro .intro-tag{letter-spacing:.12em}#nexoIntro .intro-grid{background-size:38px 38px}#nexoIntro .intro-skip{min-height:40px}}
 @media(max-height:520px) and (orientation:landscape){#nexoIntro .intro-core{padding:8px 16px}#nexoIntro .intro-mark-wrap{width:62px;height:62px;margin-bottom:10px}#nexoIntro .intro-mark{font-size:38px;border-radius:17px}#nexoIntro .intro-kicker{margin-bottom:6px}#nexoIntro .intro-tag{margin-top:7px}#nexoIntro .intro-rule{margin-top:12px}#nexoIntro .intro-caption{display:none}}
-@media(prefers-reduced-motion:reduce){#nexoIntro *,#nexoIntro *:before,#nexoIntro *:after{animation:none!important;transition:none!important}#nexoIntro .intro-mark-wrap,#nexoIntro .intro-kicker,#nexoIntro .intro-name,#nexoIntro .intro-tag,#nexoIntro .intro-rule,#nexoIntro .intro-caption{opacity:1!important;transform:none!important}#nexoIntro .intro-rule i{width:100%}}
+@media(prefers-reduced-motion:reduce){
+#nexoIntro .intro-grid,#nexoIntro .intro-particle,#nexoIntro .intro-mark-halo{animation:none!important}
+#nexoIntro .intro-mark-wrap{animation:nexoFadeSoft .55s ease .08s both!important}
+#nexoIntro .intro-kicker{animation:nexoFadeSoft .45s ease .28s both!important}
+#nexoIntro .intro-name{animation:nexoFadeSoft .5s ease .42s both!important}
+#nexoIntro .intro-tag{animation:nexoFadeSoft .45s ease .58s both!important}
+#nexoIntro .intro-rule{animation:nexoFadeSoft .35s ease .68s both!important}
+#nexoIntro .intro-rule i{animation:nexoProgress 1.15s ease .8s forwards!important}
+#nexoIntro .intro-caption{animation:nexoFadeSoft .4s ease .9s both!important}
+#nexoIntro .intro-skip{transition:background .15s ease,border-color .15s ease!important}
+}
+@keyframes nexoFadeSoft{from{opacity:0}to{opacity:1}}
 `;
 css.textContent='html.nexo-intro-lock,html.nexo-intro-lock body{overflow:hidden!important}'+css.textContent;
 document.head.appendChild(css);
