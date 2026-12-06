@@ -32,6 +32,7 @@ css.textContent=`
 @media(max-height:520px) and (orientation:landscape){#nexoIntro .intro-core{padding:8px 16px}#nexoIntro .intro-mark-wrap{width:62px;height:62px;margin-bottom:10px}#nexoIntro .intro-mark{font-size:38px;border-radius:17px}#nexoIntro .intro-kicker{margin-bottom:6px}#nexoIntro .intro-tag{margin-top:7px}#nexoIntro .intro-rule{margin-top:12px}#nexoIntro .intro-caption{display:none}}
 @media(prefers-reduced-motion:reduce){#nexoIntro *,#nexoIntro *:before,#nexoIntro *:after{animation:none!important;transition:none!important}#nexoIntro .intro-mark-wrap,#nexoIntro .intro-kicker,#nexoIntro .intro-name,#nexoIntro .intro-tag,#nexoIntro .intro-rule,#nexoIntro .intro-caption{opacity:1!important;transform:none!important}#nexoIntro .intro-rule i{width:100%}}
 `;
+css.textContent='html.nexo-intro-lock,html.nexo-intro-lock body{overflow:hidden!important}'+css.textContent;
 document.head.appendChild(css);
 function start(){
  if(document.getElementById('nexoIntro'))return;
