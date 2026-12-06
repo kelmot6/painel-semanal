@@ -176,9 +176,24 @@
   function mergeData(local, cloud) {
     const out = { ...(cloud && typeof cloud === "object" ? cloud : {}), ...(local && typeof local === "object" ? local : {}) };
     const ld = local && local.hibrido_dashboard_v1 || {}, cd = cloud && cloud.hibrido_dashboard_v1 || {};
-    out.hibrido_dashboard_v1 = { ...cd, ...ld, logs: mergeArray(ld.logs, cd.logs), done: mergeMap(ld.done, cd.done, true), checks: mergeMap(ld.checks, cd.checks, true), scheduleTimes: { ...(cd.scheduleTimes || {}), ...(ld.scheduleTimes || {}) } };
+    const dashboardLocalReset = Date.parse(ld.progressResetAt || 0) || 0, dashboardCloudReset = Date.parse(cd.progressResetAt || 0) || 0;
+    const dashboardResetLocalWins = dashboardLocalReset > dashboardCloudReset;
+    const dashboardResetCloudWins = dashboardCloudReset > dashboardLocalReset;
+    out.hibrido_dashboard_v1 = { ...cd, ...ld,
+      logs: dashboardResetLocalWins ? (ld.logs || []) : dashboardResetCloudWins ? (cd.logs || []) : mergeArray(ld.logs, cd.logs),
+      done: dashboardResetLocalWins ? (ld.done || {}) : dashboardResetCloudWins ? (cd.done || {}) : mergeMap(ld.done, cd.done),
+      checks: dashboardResetLocalWins ? (ld.checks || {}) : dashboardResetCloudWins ? (cd.checks || {}) : mergeMap(ld.checks, cd.checks),
+      progressResetAt: Math.max(dashboardLocalReset, dashboardCloudReset) ? new Date(Math.max(dashboardLocalReset, dashboardCloudReset)).toISOString() : null,
+      scheduleTimes: { ...(cd.scheduleTimes || {}), ...(ld.scheduleTimes || {}) } };
     const lr = local && local.hibrido_routine_study_v1 || {}, cr = cloud && cloud.hibrido_routine_study_v1 || {};
-    out.hibrido_routine_study_v1 = { ...cr, ...lr, tasks: mergeArray(lr.tasks, cr.tasks), studyLogs: mergeArray(lr.studyLogs, cr.studyLogs), taskDone: mergeMap(lr.taskDone, cr.taskDone, true) };
+    const routineLocalReset = Date.parse(lr.progressResetAt || 0) || 0, routineCloudReset = Date.parse(cr.progressResetAt || 0) || 0;
+    const routineResetLocalWins = routineLocalReset > routineCloudReset;
+    const routineResetCloudWins = routineCloudReset > routineLocalReset;
+    out.hibrido_routine_study_v1 = { ...cr, ...lr,
+      tasks: mergeArray(lr.tasks, cr.tasks),
+      studyLogs: routineResetLocalWins ? (lr.studyLogs || []) : routineResetCloudWins ? (cr.studyLogs || []) : mergeArray(lr.studyLogs, cr.studyLogs),
+      taskDone: routineResetLocalWins ? (lr.taskDone || {}) : routineResetCloudWins ? (cr.taskDone || {}) : mergeMap(lr.taskDone, cr.taskDone),
+      progressResetAt: Math.max(routineLocalReset, routineCloudReset) ? new Date(Math.max(routineLocalReset, routineCloudReset)).toISOString() : null };
     const lp = local && local.hibrido_profile_v1 || {}, cp = cloud && cloud.hibrido_profile_v1 || {};
     out.hibrido_profile_v1 = (Date.parse(lp.updatedAt||0) >= Date.parse(cp.updatedAt||0)) ? { ...cp, ...lp } : { ...lp, ...cp };
     return out;
