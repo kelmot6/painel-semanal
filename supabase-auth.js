@@ -190,7 +190,8 @@
     const routineResetLocalWins = routineLocalReset > routineCloudReset;
     const routineResetCloudWins = routineCloudReset > routineLocalReset;
     out.hibrido_routine_study_v1 = { ...cr, ...lr,
-      tasks: mergeArray(lr.tasks, cr.tasks),
+      deletedTaskIds: [...new Set([...(Array.isArray(lr.deletedTaskIds)?lr.deletedTaskIds:[]), ...(Array.isArray(cr.deletedTaskIds)?cr.deletedTaskIds:[])].map(String))],
+      tasks: mergeArray(lr.tasks, cr.tasks).filter(task => !new Set([...(Array.isArray(lr.deletedTaskIds)?lr.deletedTaskIds:[]), ...(Array.isArray(cr.deletedTaskIds)?cr.deletedTaskIds:[])].map(String)).has(String(task && task.id))),
       studyLogs: routineResetLocalWins ? (lr.studyLogs || []) : routineResetCloudWins ? (cr.studyLogs || []) : mergeArray(lr.studyLogs, cr.studyLogs),
       taskDone: routineResetLocalWins ? (lr.taskDone || {}) : routineResetCloudWins ? (cr.taskDone || {}) : mergeMap(lr.taskDone, cr.taskDone),
       progressResetAt: Math.max(routineLocalReset, routineCloudReset) ? new Date(Math.max(routineLocalReset, routineCloudReset)).toISOString() : null };
