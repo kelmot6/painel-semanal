@@ -77,18 +77,21 @@ button,.btn,.nav-item,.profile-trigger{touch-action:manipulation}
  #tasksPage .day-picks label{padding:7px 8px}
 }
 
-/* Seletor diário de tarefas exclusivo para telas móveis */
-.mobile-task-day-bar{display:none}
+
+/* Agenda semanal: no celular, um dia por vez; desktop mantém sete colunas. */
+.routine-mobile-day-bar{display:none}
 .task-backfill-option label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text)}
 .task-backfill-option input{accent-color:#e6bd55}
 @media(max-width:650px){
- #tasksPage .mobile-task-day-bar{display:flex;gap:6px;overflow-x:auto;padding:4px 1px 9px;margin:0 0 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
- #tasksPage .mobile-task-day-bar::-webkit-scrollbar{display:none}
- #tasksPage .mobile-task-day{position:relative;flex:1 0 42px;min-width:42px;min-height:57px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #393328;border-radius:10px;background:#111;color:#c8c0af;padding:5px 3px}
- #tasksPage .mobile-task-day span{font-size:10px;color:#b6ac92}
- #tasksPage .mobile-task-day strong{font-size:16px;line-height:1.1}
- #tasksPage .mobile-task-day small{font-size:9px;color:#a99d83;min-height:10px}
- #tasksPage .mobile-task-day.active{border-color:#e6bd55;background:#2a220f;color:#ffe6a1;box-shadow:inset 0 0 0 1px #e6bd5540}
- #tasksPage .mobile-task-day.active span,#tasksPage .mobile-task-day.active small{color:#e6bd55}
- #tasksPage .card-head .field:has(#tasksDate){display:none!important}
+ #tasksPage .routine-mobile-day-bar{display:flex;gap:6px;overflow-x:auto;padding:3px 1px 10px;margin:0 0 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ #tasksPage .routine-mobile-day-bar::-webkit-scrollbar{display:none}
+ #tasksPage .routine-mobile-day{flex:1 0 42px;min-width:42px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #493d25;border-radius:10px;background:#111;color:#c8c0af;padding:5px 3px}
+ #tasksPage .routine-mobile-day span{font-size:10px;color:#b6ac92}
+ #tasksPage .routine-mobile-day strong{font-size:16px;line-height:1.1}
+ #tasksPage .routine-mobile-day small{font-size:9px;color:#a99d83}
+ #tasksPage .routine-mobile-day.active{border-color:#e6bd55;background:#2a220f;color:#ffe6a1;box-shadow:inset 0 0 0 1px #e6bd5540}
+ #tasksPage .routine-mobile-day.active span,#tasksPage .routine-mobile-day.active small{color:#e6bd55}
+ #tasksPage .routine-week-grid{display:block!important;overflow:visible!important}
+ #tasksPage .routine-week-grid .routine-day{display:none!important}
+ #tasksPage .routine-week-grid .routine-day.mobile-selected{display:flex!important;width:100%;min-height:160px}
 }
