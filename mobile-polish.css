@@ -42,3 +42,37 @@ button,.btn,.nav-item,.profile-trigger{touch-action:manipulation}
  .wrap{max-width:1760px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Tasks mobile: progresso semanal compacto e leitura rápida */
+.task-progress-table-wrap{width:100%;overflow-x:auto;border:1px solid #493d25;border-radius:11px;background:#0d0d0d}
+.task-progress-table{width:100%;border-collapse:collapse;font-size:12px}
+.task-progress-table th,.task-progress-table td{padding:9px 8px;text-align:left;border-bottom:1px solid #30291b;white-space:nowrap}
+.task-progress-table th{color:#b6ac92;font-size:10px;text-transform:uppercase;letter-spacing:.45px}
+.task-progress-table tbody tr:last-child td{border-bottom:0}
+.task-progress-table td:first-child small,.task-progress-table td:last-child small{display:block;color:#a99d83;font-size:10px;margin-top:2px}
+.task-table-progress{height:5px;width:66px;background:#332c1d;border-radius:9px;overflow:hidden}
+.task-table-progress span{display:block;height:100%;background:#e6bd55;border-radius:9px}
+@media(max-width:650px){
+ #tasksPage .personal-card{padding:13px!important;border-radius:14px;margin-bottom:11px}
+ #tasksPage .personal-card>h3{font-size:15px}
+ #tasksPage .personal-card>.sub{font-size:11px}
+ #tasksPage #taskWeeklyStatus{padding:11px;margin:8px 0}
+ #tasksPage #taskWeeklyStatus .status-title{font-size:18px}
+ #tasksPage #taskWeeklyReview{margin-top:9px!important}
+ #tasksPage .task-progress-table th,#tasksPage .task-progress-table td{padding:8px 6px;font-size:11px}
+ #tasksPage .task-table-progress{width:48px}
+ #tasksPage .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #tasksPage .actions .btn{min-height:38px;padding:8px 7px;font-size:11px}
+ #tasksPage .actions .btn:nth-child(2){grid-column:1/-1;grid-row:1}
+ #tasksPage .routine-week-grid{display:flex!important;overflow-x:auto;gap:8px;padding:1px 1px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+ #tasksPage .routine-day{flex:0 0 min(72vw,245px);scroll-snap-align:start;padding:10px}
+ #tasksPage .routine-day-name{font-size:10px}
+ #tasksPage .routine-occurrence{padding:8px;gap:8px}
+ #tasksPage .routine-occurrence-title{font-size:12px}
+ #tasksPage .routine-occurrence-meta{font-size:10px}
+ #tasksPage .task-row{align-items:center}
+ #tasksPage .task-actions{flex-direction:row;flex-shrink:0}
+ #tasksPage .mini-btn{min-height:34px;padding:6px 9px}
+ #tasksPage .day-picks{gap:5px}
+ #tasksPage .day-picks label{padding:7px 8px}
+}
