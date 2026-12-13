@@ -135,8 +135,12 @@ button,.btn,.nav-item,.profile-trigger{touch-action:manipulation}
 @media(max-width:650px){
  #tasksPage #taskWeekGrid .routine-occurrence{grid-template-columns:24px minmax(0,1fr) auto!important}
  #tasksPage #taskWeekGrid .routine-occurrence input[type="checkbox"]{
-  -webkit-appearance:auto!important;
-  appearance:auto!important;
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  border:2px solid #a9a9a9!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  cursor:pointer!important;
   display:block!important;
   box-sizing:border-box!important;
   width:20px!important;
@@ -153,5 +157,10 @@ button,.btn,.nav-item,.profile-trigger{touch-action:manipulation}
   align-self:center!important;
   transform:none!important;
   accent-color:#e6bd55;
+ }
+ #tasksPage #taskWeekGrid .routine-occurrence input[type="checkbox"]:checked{
+  background:#e6bd55!important;
+  border-color:#e6bd55!important;
+  box-shadow:inset 0 0 0 4px #171717!important;
  }
 }
