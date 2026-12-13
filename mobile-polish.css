@@ -129,3 +129,29 @@ button,.btn,.nav-item,.profile-trigger{touch-action:manipulation}
  #tasksPage .routine-edit{grid-column:2;justify-self:start;font-size:10px;padding:2px 0}
  #tasksPage .routine-agenda-hint{font-size:10px;margin-top:8px!important}
 }
+
+
+/* NEXO — checkbox da agenda semanal: tamanho fixo no celular */
+@media(max-width:650px){
+ #tasksPage #taskWeekGrid .routine-occurrence{grid-template-columns:24px minmax(0,1fr) auto!important}
+ #tasksPage #taskWeekGrid .routine-occurrence input[type="checkbox"]{
+  -webkit-appearance:auto!important;
+  appearance:auto!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:20px!important;
+  min-width:20px!important;
+  max-width:20px!important;
+  height:20px!important;
+  min-height:20px!important;
+  max-height:20px!important;
+  aspect-ratio:1/1!important;
+  flex:0 0 20px!important;
+  padding:0!important;
+  margin:0 auto!important;
+  justify-self:center!important;
+  align-self:center!important;
+  transform:none!important;
+  accent-color:#e6bd55;
+ }
+}
