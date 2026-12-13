@@ -59,6 +59,7 @@ button,.btn,.nav-item,.profile-trigger{touch-action:manipulation}
  #tasksPage #taskWeeklyStatus{padding:11px;margin:8px 0}
  #tasksPage #taskWeeklyStatus .status-title{font-size:18px}
  #tasksPage #taskWeeklyReview{margin-top:9px!important}
+ #tasksPage #taskWeeklyReview{display:block!important;visibility:visible!important}
  #tasksPage .task-progress-table th,#tasksPage .task-progress-table td{padding:8px 6px;font-size:11px}
  #tasksPage .task-table-progress{width:48px}
  #tasksPage .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -98,16 +99,19 @@ button,.btn,.nav-item,.profile-trigger{touch-action:manipulation}
 
 /* Agenda mobile simplificada: agenda semanal como lista principal. */
 @media(max-width:650px){
- #tasksPage #dailyTasksCard,#tasksPage #taskCatalogCard{display:none!important}
+ /* Os cartões Tarefas do dia e Minha rotina cadastrada permanecem visíveis no celular. */
+ #tasksPage #dailyTasksCard,#tasksPage #taskCatalogCard{display:block!important;visibility:visible!important}
  #tasksPage #weeklyAgendaCard{padding:13px!important;margin-bottom:12px!important}
  #tasksPage #weeklyAgendaCard .card-head{margin-bottom:9px}
  #tasksPage #weeklyAgendaCard .card-head h3{font-size:16px}
  #tasksPage #weeklyAgendaCard .card-head .sub{font-size:11px;margin:2px 0 0}
- #tasksPage #routineMobileDayBar{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;overflow:visible;padding:2px 0 10px;margin:0}
- #tasksPage .routine-mobile-day{min-width:0!important;min-height:55px!important;padding:4px 1px!important;border-radius:9px!important}
- #tasksPage .routine-mobile-day span{font-size:9px!important}
- #tasksPage .routine-mobile-day strong{font-size:15px!important}
- #tasksPage .routine-mobile-day small{font-size:8px!important;white-space:nowrap}
+ #tasksPage #routineMobileDayBar{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:7px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:3px 2px 12px!important;margin:0!important;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ #tasksPage .routine-mobile-day{flex:0 0 46px!important;width:46px!important;min-width:46px!important;min-height:62px!important;padding:6px 3px!important;border-radius:10px!important;box-sizing:border-box!important;white-space:normal!important}
+ #tasksPage .routine-mobile-day span{font-size:10px!important;line-height:1.15!important}
+ #tasksPage .routine-mobile-day strong{font-size:16px!important;line-height:1.1!important}
+ #tasksPage .routine-mobile-day small{font-size:9px!important;white-space:nowrap!important}
+ #tasksPage .task-progress-table-wrap{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+ #tasksPage .task-progress-table{min-width:430px;width:100%}
  #tasksPage #taskWeekGrid{display:block!important;overflow:visible!important;padding:0!important}
  #tasksPage #taskWeekGrid .routine-day{display:none!important;min-width:0!important;width:100%!important;max-width:none!important}
  #tasksPage #taskWeekGrid .routine-day.mobile-selected{display:flex!important;gap:7px!important;padding:10px!important}
