@@ -180,7 +180,8 @@
     const dashboardResetLocalWins = dashboardLocalReset > dashboardCloudReset;
     const dashboardResetCloudWins = dashboardCloudReset > dashboardLocalReset;
     out.hibrido_dashboard_v1 = { ...cd, ...ld,
-      logs: dashboardResetLocalWins ? (ld.logs || []) : dashboardResetCloudWins ? (cd.logs || []) : mergeArray(ld.logs, cd.logs),
+      deletedLogIds: [...new Set([...(Array.isArray(ld.deletedLogIds)?ld.deletedLogIds:[]), ...(Array.isArray(cd.deletedLogIds)?cd.deletedLogIds:[])].map(String))],
+      logs: (dashboardResetLocalWins ? (ld.logs || []) : dashboardResetCloudWins ? (cd.logs || []) : mergeArray(ld.logs, cd.logs)).filter(log => !new Set([...(Array.isArray(ld.deletedLogIds)?ld.deletedLogIds:[]), ...(Array.isArray(cd.deletedLogIds)?cd.deletedLogIds:[])].map(String)).has(String(log && log.id))),
       done: dashboardResetLocalWins ? (ld.done || {}) : dashboardResetCloudWins ? (cd.done || {}) : mergeMap(ld.done, cd.done),
       checks: dashboardResetLocalWins ? (ld.checks || {}) : dashboardResetCloudWins ? (cd.checks || {}) : mergeMap(ld.checks, cd.checks),
       progressResetAt: Math.max(dashboardLocalReset, dashboardCloudReset) ? new Date(Math.max(dashboardLocalReset, dashboardCloudReset)).toISOString() : null,
