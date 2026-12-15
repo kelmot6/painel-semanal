@@ -118,8 +118,8 @@ button,.btn,.nav-item,.profile-trigger{touch-action:manipulation}
  #tasksPage .routine-day-head{padding-bottom:8px}
  #tasksPage .routine-day-name{font-size:11px}
  #tasksPage .routine-day-date,#tasksPage .routine-day-count{font-size:10px}
- #tasksPage .routine-occurrence{display:grid!important;grid-template-columns:18px minmax(0,1fr) auto;gap:7px!important;align-items:center!important;padding:8px!important;border-radius:9px!important}
- #tasksPage .routine-occurrence input{width:17px!important;height:17px!important;margin:0!important}
+ #tasksPage .routine-occurrence{display:grid!important;grid-template-columns:26px minmax(0,1fr) auto;gap:7px!important;align-items:center!important;padding:8px!important;border-radius:9px!important}
+ #tasksPage .routine-occurrence input[type="checkbox"]{width:22px!important;min-width:22px!important;height:22px!important;margin:1px 0 0!important;justify-self:center!important;align-self:start!important}
  #tasksPage .routine-occurrence-main{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
  #tasksPage .routine-occurrence-title{font-size:12px!important}
  #tasksPage .routine-occurrence-meta{font-size:10px!important;line-height:1.3}
@@ -128,39 +128,4 @@ button,.btn,.nav-item,.profile-trigger{touch-action:manipulation}
  #tasksPage .routine-state.pending{color:#e9c977;background:#302612;border:1px solid #604b22}
  #tasksPage .routine-edit{grid-column:2;justify-self:start;font-size:10px;padding:2px 0}
  #tasksPage .routine-agenda-hint{font-size:10px;margin-top:8px!important}
-}
-
-
-/* NEXO — checkbox da agenda semanal: tamanho fixo no celular */
-@media(max-width:650px){
- #tasksPage #taskWeekGrid .routine-occurrence{grid-template-columns:24px minmax(0,1fr) auto!important}
- #tasksPage #taskWeekGrid .routine-occurrence input[type="checkbox"]{
-  -webkit-appearance:none!important;
-  appearance:none!important;
-  border:2px solid #a9a9a9!important;
-  border-radius:50%!important;
-  background:transparent!important;
-  cursor:pointer!important;
-  display:block!important;
-  box-sizing:border-box!important;
-  width:20px!important;
-  min-width:20px!important;
-  max-width:20px!important;
-  height:20px!important;
-  min-height:20px!important;
-  max-height:20px!important;
-  aspect-ratio:1/1!important;
-  flex:0 0 20px!important;
-  padding:0!important;
-  margin:0 auto!important;
-  justify-self:center!important;
-  align-self:center!important;
-  transform:none!important;
-  accent-color:#e6bd55;
- }
- #tasksPage #taskWeekGrid .routine-occurrence input[type="checkbox"]:checked{
-  background:#e6bd55!important;
-  border-color:#e6bd55!important;
-  box-shadow:inset 0 0 0 4px #171717!important;
- }
 }
