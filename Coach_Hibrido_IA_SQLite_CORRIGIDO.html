@@ -259,7 +259,7 @@ const data=collect();
 yearSelect.innerHTML=data.years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
 yearSelect.value=String(data.years.includes(2026)?2026:data.years[0]);
 monthSelect.innerHTML=MONTHS.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('');
-monthSelect.value=String(new Date().getMonth()+1);
+const latestMonth=[...data.logs,...data.studies].filter(x=>dateYear(x.date)===Number(yearSelect.value)).map(x=>Number(x.date.slice(5,7))).filter(Boolean).sort((a,b)=>b-a)[0]||new Date().getMonth()+1;monthSelect.value=String(latestMonth);
 $('archiveAnnualBtn').addEventListener('click',()=>{
  const workout=read('hibrido_dashboard_v1',{logs:[],done:{}})||{},routine=read('hibrido_routine_study_v1',{studyLogs:[],taskDone:{}})||{},old=read(ARCHIVE_KEY,{});
  const saved={logs:uniqueRecords([...(old.logs||[]),...(workout.logs||[])],'workout'),studies:uniqueRecords([...(old.studies||[]),...(routine.studyLogs||[])],'study'),done:{...(old.done||{}),...(workout.done||{})},taskDone:{...(old.taskDone||{})},archivedAt:new Date().toISOString()};
