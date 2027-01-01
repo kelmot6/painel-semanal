@@ -26,6 +26,7 @@
 
 
 /* Retrospectiva anual */
+.annual-timeline{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}.annual-entry{display:flex;gap:14px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(17,25,22,.65)}.annual-entry:last-child{border-bottom:0}.annual-entry-date{width:105px;flex-shrink:0;color:var(--muted);font-size:12px}.annual-entry-main{min-width:0}.annual-entry-main strong{font-size:13px;overflow-wrap:anywhere}@media(max-width:520px){.annual-entry{gap:8px;padding:10px}.annual-entry-date{width:82px;font-size:11px}}
 .annual-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.annual-stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.annual-stat .num{font-size:clamp(21px,3vw,29px);font-weight:850;overflow-wrap:anywhere}.annual-stat .label{font-size:12px;color:var(--muted)}.annual-months{display:grid;gap:12px}.annual-month{display:grid;grid-template-columns:42px minmax(0,1fr) 90px;gap:10px;align-items:center}.annual-month-name{font-size:12px;color:var(--muted);font-weight:750}.annual-bars{display:grid;gap:5px}.annual-bar-track{height:9px;border-radius:8px;background:#26312b;overflow:hidden}.annual-bar-fill{height:100%;border-radius:8px}.annual-bar-fill.study{background:#72baff}.annual-bar-fill.training{background:var(--accent)}.annual-month-values{font-size:11px;color:var(--muted);text-align:right;white-space:nowrap}.annual-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:0 0 12px}.annual-legend span{display:flex;align-items:center;gap:6px}.annual-dot{width:8px;height:8px;border-radius:50%;display:inline-block}.annual-dot.study{background:#72baff}.annual-dot.training{background:var(--accent)}.annual-empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13px}@media(max-width:760px){.annual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.annual-month{grid-template-columns:36px minmax(0,1fr) 76px;gap:7px}}
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">H+</div><div><h1>HÍBRIDO <span style="color:var(--accent)">/ PAINEL</span></h1><p>Musculação · Corrida · Recuperação</p></div></div><div class="actions"><button class="btn" id="exportBtn">Exportar dados</button><button class="btn" id="importBtn">Importar backup</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"><button class="btn danger" id="resetBtn">Limpar dados</button></div></header>
@@ -37,7 +38,7 @@
 <button class="nav-item" data-tab="coach"><span>✦</span><small>Coach IA</small></button>
 <button class="nav-item" data-tab="tarefas"><span>✓</span><small>Tarefas</small></button>
 <button class="nav-item" data-tab="estudos"><span>◷</span><small>Estudos</small></button>
-<button class="nav-item" data-tab="retrospectiva"><span>▤</span><small>Retrospectiva</small></button>
+<button class="nav-item" data-tab="retrospectiva"><span>▤</span><small>Histórico</small></button>
 </nav>
 <section class="hero" data-page="inicio"><div class="hero-main"><div class="eyebrow">Seu ciclo atual · Readaptação</div><h2>Treine com estratégia.<br><span style="color:var(--accent)">Evolua nas duas frentes.</span></h2><p>Painel pessoal para acompanhar musculação, corrida rumo aos 5 km e vôlei, respeitando seu retorno gradual e seu horário de treino.</p><div class="pill">● Treino previsto: 16h50–18h30</div></div><div class="hero-side"><div><div class="metric-label">Semana selecionada</div><div class="big-number" id="weekLabel">Semana atual</div><div class="sub" id="dateRange"></div></div><div><div style="display:flex;justify-content:space-between;gap:8px"><span class="metric-label">Sessões concluídas</span><strong id="completionText">0 de 5</strong></div><div class="progress"><span id="completionBar"></span></div><div class="sub" style="margin-top:8px">Registre o que realmente fez. Treino planejado não conta como realizado.</div></div></div></section>
 
@@ -89,7 +90,7 @@
   <div class="personal-card"><h3>Registros de estudo</h3><div class="sub">Cada sessão concluída aparece aqui com matéria, data e duração.</div><div id="studyHistory"></div></div>
 </section>
 
-<section class="card page-off" data-page="retrospectiva" id="annualRetrospective"><div class="card-head"><div><div class="eyebrow">Seu histórico ao longo do tempo</div><h3>Retrospectiva anual</h3><div class="sub">Consulte os registros disponíveis sem alterar o ciclo atual.</div></div><div class="field" style="min-width:120px;margin:0"><label for="annualYear">Ano</label><select id="annualYear" aria-label="Selecionar ano"></select></div></div><div class="actions" style="margin:8px 0 14px"><button class="btn primary" id="archiveAnnualBtn">Guardar histórico antes de recomeçar</button></div><div class="sub" style="margin-bottom:12px">Guarda uma cópia dos registros atuais no histórico anual. Não apaga nem reinicia o ciclo.</div><div id="annualSummary" aria-live="polite"></div><div class="note" style="margin-top:14px">Os números são calculados a partir dos registros salvos neste dispositivo. Se um período não tiver dados, ele não será estimado nem preenchido automaticamente.</div></section>
+<section class="card page-off" data-page="retrospectiva" id="annualRetrospective"><div class="card-head"><div><div class="eyebrow">Seu progresso ao longo do tempo</div><h3>Histórico</h3><div class="sub">Visão geral do ano e detalhes de cada mês, sem alterar o ciclo atual.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="field" style="min-width:105px;margin:0"><label for="annualYear">Ano</label><select id="annualYear" aria-label="Selecionar ano"></select></div><div class="field" style="min-width:120px;margin:0"><label for="annualMonth">Mês</label><select id="annualMonth" aria-label="Selecionar mês"></select></div></div></div><div class="actions" style="margin:8px 0 14px"><button class="btn primary" id="archiveAnnualBtn">Guardar histórico antes de recomeçar</button></div><div class="sub" style="margin-bottom:12px">Guarda uma cópia dos registros atuais no histórico anual. Não apaga nem reinicia o ciclo.</div><div id="annualSummary" aria-live="polite"></div><div class="note" style="margin-top:14px">Os números são calculados a partir dos registros salvos neste dispositivo. Se um período não tiver dados, ele não será estimado nem preenchido automaticamente.</div></section>
 <div class="footer">Painel pessoal de acompanhamento · No aplicativo desktop, os dados são persistidos em banco SQLite local; exporte backups regularmente. Este painel não substitui avaliação de profissional de Educação Física ou saúde.</div></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <script>
@@ -198,11 +199,14 @@ window.addEventListener('routine-data-imported',()=>{load();$('studyWeeklyGoal')
 </script>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id),yearSelect=$('annualYear'),host=$('annualSummary');
-if(!yearSelect||!host)return;
+const $=id=>document.getElementById(id),yearSelect=$('annualYear'),monthSelect=$('annualMonth'),host=$('annualSummary');
+if(!yearSelect||!monthSelect||!host)return;
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')||fallback}catch(e){return fallback}};
 const ARCHIVE_KEY='hibrido_annual_archive_v1';
+const MONTHS=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const dateYear=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?Number(v.slice(0,4)):null;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v||''))return 'Data não informada';const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d,12).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'})};
 function uniqueRecords(items,kind){
  const map=new Map();
  items.forEach(x=>{const key=x.id||[x.date,kind,x.type||x.subject||'',x.duration||x.minutes||'',x.created||'',x.notes||''].join('|');map.set(key,x)});
@@ -222,7 +226,7 @@ function collect(){
 }
 function fmtHours(min){return (min/60).toLocaleString('pt-BR',{maximumFractionDigits:1})+' h'}
 function render(){
- const d=collect(),year=Number(yearSelect.value)||new Date().getFullYear();
+ const d=collect(),year=Number(yearSelect.value)||new Date().getFullYear(),month=Number(monthSelect.value)||1;
  const logs=d.logs.filter(x=>dateYear(x.date)===year),studies=d.studies.filter(x=>dateYear(x.date)===year);
  const doneDates=Object.keys(d.done).filter(k=>dateYear(k)===year&&!!d.done[k]);
  const taskDates=Object.keys(d.taskDone).filter(k=>!!d.taskDone[k]).map(k=>(k.match(/(\d{4}-\d{2}-\d{2})$/)||[])[1]).filter(k=>k&&dateYear(k)===year);
@@ -239,15 +243,23 @@ function render(){
  '<div class="annual-stat"><div class="label">Modalidades registradas</div><div class="num">'+[runs.length,gym.length,volley.length].filter(x=>x>0).length+'</div><div class="label">'+runs.length+' corrida · '+gym.length+' força · '+volley.length+' vôlei</div></div></div>'+
  '<div class="card-head" style="margin-top:22px"><div><h3>Visão mês a mês</h3><div class="sub">Estudo em minutos e sessões de treino registradas.</div></div></div>'+
  '<div class="annual-legend"><span><i class="annual-dot study"></i>Estudo</span><span><i class="annual-dot training"></i>Treinos</span></div><div class="annual-months">';
- months.forEach(m=>{html+='<div class="annual-month"><div class="annual-month-name">'+m.name+'</div><div class="annual-bars"><div class="annual-bar-track" title="'+m.minutes+' minutos de estudo"><div class="annual-bar-fill study" style="width:'+(m.minutes/maxStudy*100)+'%"></div></div><div class="annual-bar-track" title="'+m.workouts+' treinos registrados"><div class="annual-bar-fill training" style="width:'+(m.workouts/maxTraining*100)+'%"></div></div></div><div class="annual-month-values">'+m.minutes+' min · '+m.workouts+' tr.</div></div>'});
- html+='</div>';
- if(!logs.length&&!studies.length&&!active.size)html+='<div class="annual-empty">Não encontrei registros para este ano neste dispositivo. Isso não confirma que os dados nunca existiram: eles podem estar em outro aparelho ou em um backup antigo.</div>';
- html+='<div class="sub" style="margin-top:14px">Resumo de modalidades: corrida '+runs.length+' · musculação '+gym.length+' · vôlei '+volley.length+'. O total considera somente registros com data válida.</div>';
+ months.forEach((m,i)=>{html+='<div class="annual-month"><div class="annual-month-name">'+m.name+'</div><div class="annual-bars"><div class="annual-bar-track" title="'+m.minutes+' minutos de estudo"><div class="annual-bar-fill study" style="width:'+(m.minutes/maxStudy*100)+'%"></div></div><div class="annual-bar-track" title="'+m.workouts+' treinos registrados"><div class="annual-bar-fill training" style="width:'+(m.workouts/maxTraining*100)+'%"></div></div></div><div class="annual-month-values">'+m.minutes+' min · '+m.workouts+' tr.</div></div>'});
+ const monthKey=String(month).padStart(2,'0'),monthLogs=logs.filter(x=>x.date.slice(5,7)===monthKey),monthStudies=studies.filter(x=>x.date.slice(5,7)===monthKey);
+ const monthMinutes=monthStudies.reduce((a,x)=>a+(Number(x.minutes)||0),0),monthActive=new Set([...monthLogs,...monthStudies].map(x=>x.date));
+ const items=[...monthLogs.map(x=>({kind:'Treino',date:x.date,created:x.created||'',title:x.type||'Treino',detail:[x.duration?x.duration+' min':'',x.distance?x.distance+' km':'',x.notes||''].filter(Boolean).join(' · ')})),...monthStudies.map(x=>({kind:'Estudo',date:x.date,created:x.created||'',title:x.subject||'Estudo livre',detail:(Number(x.minutes)||0)+' min'}))].sort((a,b)=>(b.date+b.created).localeCompare(a.date+a.created));
+ html+='</div><div class="card-head" style="margin-top:24px"><div><h3>'+MONTHS[month-1]+' de '+year+'</h3><div class="sub">Detalhes do mês selecionado.</div></div></div>'+
+ '<div class="annual-grid"><div class="annual-stat"><div class="label">Treinos no mês</div><div class="num">'+monthLogs.length+'</div></div><div class="annual-stat"><div class="label">Estudo no mês</div><div class="num">'+fmtHours(monthMinutes)+'</div></div><div class="annual-stat"><div class="label">Sessões de estudo</div><div class="num">'+monthStudies.length+'</div></div><div class="annual-stat"><div class="label">Dias registrados</div><div class="num">'+monthActive.size+'</div></div></div>';
+ if(items.length){html+='<div class="annual-timeline">'+items.map(x=>'<div class="annual-entry"><div class="annual-entry-date">'+fmtDate(x.date)+'</div><div class="annual-entry-main"><strong>'+esc(x.title)+'</strong><div class="sub">'+x.kind+(x.detail?' · '+esc(x.detail):'')+'</div></div></div>').join('')+'</div>'}
+ else html+='<div class="annual-empty">Nenhum treino ou estudo foi encontrado neste mês. Se os registros estiverem em outro aparelho ou backup, eles ainda podem ser recuperados por uma importação cuidadosa.</div>';
+ if(!logs.length&&!studies.length&&!active.size)html+='<div class="annual-empty" style="margin-top:12px">Não encontrei registros para este ano neste dispositivo. Isso não confirma que os dados nunca existiram: eles podem estar em outro aparelho ou em um backup antigo.</div>';
+ html+='<div class="sub" style="margin-top:14px">Resumo anual: corrida '+runs.length+' · musculação '+gym.length+' · vôlei '+volley.length+'. Os totais consideram somente registros com data válida.</div>';
  host.innerHTML=html;
 }
 const data=collect();
 yearSelect.innerHTML=data.years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
 yearSelect.value=String(data.years.includes(2026)?2026:data.years[0]);
+monthSelect.innerHTML=MONTHS.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('');
+monthSelect.value=String(new Date().getMonth()+1);
 $('archiveAnnualBtn').addEventListener('click',()=>{
  const workout=read('hibrido_dashboard_v1',{logs:[],done:{}})||{},routine=read('hibrido_routine_study_v1',{studyLogs:[],taskDone:{}})||{},old=read(ARCHIVE_KEY,{});
  const saved={logs:uniqueRecords([...(old.logs||[]),...(workout.logs||[])],'workout'),studies:uniqueRecords([...(old.studies||[]),...(routine.studyLogs||[])],'study'),done:{...(old.done||{}),...(workout.done||{})},taskDone:{...(old.taskDone||{})},archivedAt:new Date().toISOString()};
@@ -258,6 +270,7 @@ $('archiveAnnualBtn').addEventListener('click',()=>{
  const toast=document.getElementById('toast');if(toast){toast.textContent='Histórico guardado. Você pode recomeçar o ciclo sem perder essa cópia.';toast.classList.remove('hidden');}
 });
 yearSelect.addEventListener('change',render);
+monthSelect.addEventListener('change',render);
 window.addEventListener('storage',render);
 window.addEventListener('routine-data-imported',render);
 render();
