@@ -201,7 +201,7 @@ window.addEventListener('routine-data-imported',()=>{load();$('studyWeeklyGoal')
 const $=id=>document.getElementById(id),yearSelect=$('annualYear'),host=$('annualSummary');
 if(!yearSelect||!host)return;
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')||fallback}catch(e){return fallback}};
-const dateYear=v=>typeof v==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(v)?Number(v.slice(0,4)):null;
+const dateYear=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?Number(v.slice(0,4)):null;
 function collect(){
  const workout=read('hibrido_dashboard_v1',{logs:[],done:{}})||{},routine=read('hibrido_routine_study_v1',{studyLogs:[],taskDone:{}})||{};
  const logs=Array.isArray(workout.logs)?workout.logs:[],studies=Array.isArray(routine.studyLogs)?routine.studyLogs:[];
@@ -209,7 +209,7 @@ function collect(){
  const years=new Set([new Date().getFullYear()]);
  [...logs,...studies].forEach(x=>{const y=dateYear(x.date);if(y)years.add(y)});
  Object.keys(done).forEach(k=>{const y=dateYear(k);if(y)years.add(y)});
- Object.keys(taskDone).forEach(k=>{const m=k.match(/(\\d{4}-\\d{2}-\\d{2})$/),y=m&&dateYear(m[1]);if(y)years.add(y)});
+ Object.keys(taskDone).filter(k=>!!taskDone[k]).forEach(k=>{const m=k.match(/(\d{4}-\d{2}-\d{2})$/),y=m&&dateYear(m[1]);if(y)years.add(y)});
  return {logs,studies,done,taskDone,years:[...years].sort((a,b)=>b-a)};
 }
 function fmtHours(min){return (min/60).toLocaleString('pt-BR',{maximumFractionDigits:1})+' h'}
@@ -217,7 +217,7 @@ function render(){
  const d=collect(),year=Number(yearSelect.value)||new Date().getFullYear();
  const logs=d.logs.filter(x=>dateYear(x.date)===year),studies=d.studies.filter(x=>dateYear(x.date)===year);
  const doneDates=Object.keys(d.done).filter(k=>dateYear(k)===year&&!!d.done[k]);
- const taskDates=Object.keys(d.taskDone).map(k=>(k.match(/(\\d{4}-\\d{2}-\\d{2})$/)||[])[1]).filter(k=>k&&dateYear(k)===year);
+ const taskDates=Object.keys(d.taskDone).filter(k=>!!d.taskDone[k]).map(k=>(k.match(/(\d{4}-\d{2}-\d{2})$/)||[])[1]).filter(k=>k&&dateYear(k)===year);
  const active=new Set([...logs.map(x=>x.date),...studies.map(x=>x.date),...doneDates,...taskDates]);
  const mins=studies.reduce((a,x)=>a+(Number(x.minutes)||0),0);
  const runs=logs.filter(x=>x.type==='Corrida'),gym=logs.filter(x=>x.type==='Musculação'),volley=logs.filter(x=>x.type==='Vôlei');
